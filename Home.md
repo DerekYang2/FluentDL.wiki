@@ -1,2 +1,2 @@
 Welcome to the FluentDL wiki!
-Coming soon...
+Coming soon.
