@@ -7,7 +7,9 @@ In order to obtain your Deezer ARL, log into [https://www.deezer.com/](https://w
 ![image](https://github.com/user-attachments/assets/4eaa787a-3275-42be-8b8e-57979f57280b)
 
 ## Qobuz
-Similarly, to obtain a Qobuz id and token, log into [https://play.qobuz.com/](https://play.qobuz.com/) and open Developer Tools. Head over the `Application` tab, open the dropdown list for `Local Storage` and click on the subitem `https://play.qobuz.com`. You should then click on the `localuser` JSON object in the viewing window, where you can find the fields `id` (7 digits) and `token` (86 characters). 
+If you can log in with an email (not username) and password, use that directly. Qobuz id and tokens are an alternative method of authentication.
+
+To obtain a Qobuz id and token, log into [https://play.qobuz.com/](https://play.qobuz.com/) and open Developer Tools. Head over the `Application` tab, open the dropdown list for `Local Storage` and click on the subitem `https://play.qobuz.com`. You should then click on the `localuser` JSON object in the viewing window, where you can find the fields `id` (7 digits) and `token` (86 characters). 
 
 ![image](https://github.com/user-attachments/assets/f308b812-2e47-4888-96a9-459eb9cd6c90)
 
