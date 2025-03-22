@@ -18,7 +18,7 @@ FluentDL will automatically grab an access token from your local cookies. Howeve
 
 This method is guaranteed to work and is more reliable. These tokens (client ID and client secret) can be created for free through the Spotify Developer Dashboard. 
 
-### Create an app
+### Step 1. Create an app
 An app provides the `Client ID` and `Client Secret` needed to request an access token by implementing any of the [authorization](https://developer.spotify.com/documentation/web-api/concepts/authorization) flows.
 
 To create an app, go to [your Dashboard](https://developer.spotify.com/dashboard), click on the `Create an app` button and enter the following information:
@@ -29,7 +29,7 @@ To create an app, go to [your Dashboard](https://developer.spotify.com/dashboard
 
 Finally, check the Developer Terms of Service checkbox and tap on the `Create` button.
 
-### Request an access token
+### Step 2. Copy access token
 In order to request the access token you need to get your Client_ID and Client Secret:
 
 - Go to the [Dashboard](https://developer.spotify.com/dashboard)
