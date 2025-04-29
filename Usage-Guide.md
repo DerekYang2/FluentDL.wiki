@@ -3,13 +3,16 @@
 You may either search regular queries, or put a link to the playlist/song.
 
 For regular queries, you may select the source to search from. Some sources have better search APIs (Deezer > Spotify > Qobuz).
+
 ![image](https://github.com/user-attachments/assets/04bd870c-528c-417b-97c0-b773e5497df2)
 
 If you cannot find the track with the built-in search, you can resort to URLs from online. All web players have options to copy song links. For example, in the [Qobuz web player](https://play.qobuz.com/), press the three dots beside a track and then `Share`:
+
 ![image](https://github.com/user-attachments/assets/72b51d19-4674-48fa-8479-149290950320)
 
 
 Links of albums, playlists, and single tracks can be directly entered in the search bar (even if the source dropdown does not match).
+
 ![image](https://github.com/user-attachments/assets/53e2ee89-f3e8-4222-9651-c7905ffcc225)
 
 ### Advanced Search
