@@ -18,6 +18,8 @@ Links of albums, playlists, and single tracks can be directly entered in the sea
 ### Advanced Search
 Search with filters on artists, album, and song title. Not all fields are required, you may choose which filter(s) to apply. Search filters are officially supported for Deezer and Spotify. Qobuz and YouTube are manually implemented and may have worse results. 
 
+<img width="119" height="46" alt="image" src="https://github.com/user-attachments/assets/dd0d0f9e-a311-4131-a4ff-7ef88f9cb1e3" />
+
 ### Preview (Sidebar)
 The buttons on the top are self-explanatory. Note, there is a knob on the edge which you can hold and drag to resize the preview:
 
@@ -29,3 +31,26 @@ You may directly download songs from the Preview buttons, or press `Add to Queue
 
 
 ## Queue
+Tracks are added from the Search or Local Explorer page.
+
+### Convert
+The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download.
+
+You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
+ 
+<img width="345" height="412" alt="image" src="https://github.com/user-attachments/assets/a8793223-19d3-41ca-8236-9b10ebea2c40" />
+
+Note that conversions do not always work because identical tracks cannot be found. The best is ISRC matching, which is a unique identifier given to releases. If an exact ISRC match cannot be found, FluentDL will resort to attempted matching looking at metadata, such as titles/artist names/album name/etc. However, this is not perfect and mistakes can occur.
+
+#### Status Codes
+
+After conversion, a result may either be success, warning, or error:
+
+<img width="507" height="108" alt="image" src="https://github.com/user-attachments/assets/5b93d79c-2e5a-4bd8-9528-a77909b43cb7" />
+
+* Success: An exact match was found using ISRC.
+* Warning: An attempted match was made using metadata.
+* Error: Both methods above failed, thus no match is found.
+
+The status code colors will remain as notification circles on the corner of the album art (green, yellow, and red respectively).
+
