@@ -57,7 +57,7 @@ The status code colors will remain as notification circles on the corner of the 
 ### Downloading
 After using the Convert function to your desire, you may then proceed with downloading.
 
-The download button downloads all tracks in the Queue if possible, and replaces them with the downloaded local files. This allows you to inspect and perform spectral analysis (Spek) on the downloads if needed.
+The download button downloads all tracks in the Queue if possible, and replaces them with the downloaded local files. This allows you to inspect and perform spectral analysis (Spek) on the downloads if needed. Similar to local explorer, run Spek by pressing `Analyze` in the Preview Sidebar.
 
 Downloads may fail or only be previews if improper authentication/account type is used. 
 
