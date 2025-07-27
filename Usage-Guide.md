@@ -34,7 +34,7 @@ You may directly download songs from the Preview buttons, or press `Add to Queue
 Tracks are added from the Search or Local Explorer page.
 
 ### Convert
-The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download.
+The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download. The converted tracks remain in the Queue, replacing the old ones.
 
 You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
  
@@ -54,3 +54,32 @@ After conversion, a result may either be success, warning, or error:
 
 The status code colors will remain as notification circles on the corner of the album art (green, yellow, and red respectively).
 
+### Downloading
+After using the Convert function to your desire, you may then proceed with downloading.
+
+The download button downloads all tracks in the Queue if possible, and replaces them with the downloaded local files. This allows you to inspect and perform spectral analysis (Spek) on the downloads if needed.
+
+Downloads may fail or only be previews if improper authentication/account type is used. 
+
+<table>
+  <tr>
+    <td><strong>Service</strong></td>
+    <td><strong>Downloads</strong></td>
+  </tr>
+  <tr>
+    <td>Youtube</td>
+    <td>No Authentication Required (128 kbps OPUS, similar to 192kbps MP3)</td>
+  </tr>
+  <tr>
+    <td>Deezer</td>
+    <td>Free Account (128 kbps MP3), Premium Account (320 kbps MP3 and 16bit/44.1kHZ FLAC)</td>
+  </tr>
+  <tr>
+    <td>Qobuz</td>
+    <td>Free Account (30 second preview), Premium Account (up to 24bit/192khz FLAC)</td>
+  </tr>
+  <tr>
+    <td>Spotify</td>
+    <td>Not Available</td>
+  </tr>
+</table>
