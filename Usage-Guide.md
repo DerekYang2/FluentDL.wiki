@@ -28,7 +28,35 @@ The buttons on the top are self-explanatory. Note, there is a knob on the edge w
 You may directly download songs from the Preview buttons, or press `Add to Queue` if you wish to convert it to a different source or download multiple tracks. 
 
 ## Local Explorer
+To get started, add audio files using `Add folder` or `Add files`. You may additional use the `Add X to queue` button.
 
+### Metadata Editing
+Click on a file in the list to open the Preview sidebar. The toolbar should have an `Edit` button:
+
+<img width="393" height="62" alt="image" src="https://github.com/user-attachments/assets/c17f2df4-b455-47a7-b956-533fa558be90" />
+
+This opens a menu to edit different fields and even change the cover art. 
+
+Press `Add cover art` to browse for an image file, otherwise the image will not be changed.
+
+For field lists such as artist or genres, `;` is typically used to seperate fields.
+
+Example below:
+
+<img width="695" height="510" alt="image" src="https://github.com/user-attachments/assets/e4741391-318b-4f70-b146-6743a2ce352e" />
+
+Finally, remember to press save to apply the changes. It will automatically reload the updated file in local explorer page. It is recommended to not have these tracks playing in an app, which could lock the files.
+
+### Spectral Analysis
+[Spek](https://github.com/alexkay/spek) comes bundled with FluentDL. Press the `Analyze` button in the Preview toolbar:
+
+<img width="362" height="128" alt="image" src="https://github.com/user-attachments/assets/171074e4-b0a3-4811-8911-e9613a79f1bb" />
+
+If it is hidden, you may need to press the 3 dots to see more or resize your window.
+
+This button will open the current file in Spek, allowing to check the quality of the file:
+
+<img width="610" height="353" alt="image" src="https://github.com/user-attachments/assets/37f80ca0-a82a-4e72-ab07-8dff4b1086d4" />
 
 ## Queue
 Tracks are added from the Search or Local Explorer page.
