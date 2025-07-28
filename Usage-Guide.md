@@ -2,7 +2,7 @@
 ### Search Bar
 You may either search regular queries, or put a link to the playlist/song.
 
-For regular queries, you may select the source to search from. Some sources have better search APIs (Deezer > Spotify > Qobuz).
+For regular queries, you may select the source to search from.
 
 ![image](https://github.com/user-attachments/assets/04bd870c-528c-417b-97c0-b773e5497df2)
 
