@@ -77,7 +77,7 @@ Note that conversions do not always work because identical tracks cannot be foun
 
 #### Status Codes
 
-After conversion, a result may either be success, warning, or error:
+After conversion, a result may either be success, warning, or error. Press on the tabs to see the lists:
 
 <img width="507" height="108" alt="image" src="https://github.com/user-attachments/assets/5b93d79c-2e5a-4bd8-9528-a77909b43cb7" />
 
