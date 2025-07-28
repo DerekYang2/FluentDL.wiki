@@ -60,6 +60,9 @@ This button will open the current file in Spek:
 
 Files can be upsampled, meaning that the listed bitrate may be inaccurate. [Here is a blog](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/) I found that decently explains how to use Spek to analyze files. 
 
+### Audio Format Conversions
+TODO.
+
 ## Queue
 Tracks are added from the Search or Local Explorer page.
 
