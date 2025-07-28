@@ -54,9 +54,11 @@ Finally, remember to press save to apply the changes. It will automatically relo
 
 If it is hidden, you may need to press the 3 dots to see more or resize your window.
 
-This button will open the current file in Spek, allowing to check the quality of the file:
+This button will open the current file in Spek:
 
 <img width="610" height="353" alt="image" src="https://github.com/user-attachments/assets/37f80ca0-a82a-4e72-ab07-8dff4b1086d4" />
+
+Files can be upsampled, meaning that the listed bitrate may be inaccurate. [Here is a blog](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/) I found that decently explains how to use Spek to analyze files. 
 
 ## Queue
 Tracks are added from the Search or Local Explorer page.
