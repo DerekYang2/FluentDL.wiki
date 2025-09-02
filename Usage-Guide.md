@@ -27,6 +27,18 @@ The buttons on the top are self-explanatory. Note, there is a knob on the edge w
 
 You may directly download songs from the Preview buttons, or press `Add to Queue` if you wish to convert it to a different source or download multiple tracks. 
 
+### Album Objects
+- Album objects, can be enabled via the search source dropdown `Album Mode` and only exist in the Search page for now. 
+- Album mode causes searches to show albums instead of single tracks. You may then select to open them in preview sidebar, similar to tracks. From there, you can download the album or add to queue. Adding an album to queue adds all the album tracks to queue.
+<img width="704" height="406" alt="image" src="https://github.com/user-attachments/assets/3455834b-eeb9-4b73-b2d3-80ae732748e4" />
+
+
+### Differences with Album Objects
+- Clicking into an album will show its metadata and tracklist in the preview sidebar.
+- Selecting a track in the preview sidebar tracklist will play the song preview.
+- Downloading albums and cover art is supported. Covert art downloading only happens if Album Subfolders is enabled (`Downloads > Subfolder Options > Album Subfolder Options`).
+<img width="475" height="593" alt="image" src="https://github.com/user-attachments/assets/196af793-b8c1-42e5-9aec-ab52ad132748" />
+
 ## Local Explorer
 To get started, add audio files using `Add folder` or `Add files`. You may additional use the `Add X to queue` button.
 
@@ -113,6 +125,6 @@ Downloads may fail or only be previews if improper authentication/account type i
   </tr>
   <tr>
     <td>Spotify</td>
-    <td>Not Available</td>
+    <td>Not directly available. FluentDL uses automatic matching from other sources</td>
   </tr>
 </table>
