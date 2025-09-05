@@ -32,3 +32,7 @@ Alternatively, run the command replacing `PATH` with the full path to the instal
 ```powershell.exe -executionpolicy unrestricted PATH```
 
 The application is now installed, and you should be able to find "FluentDL" with Search or in your Apps list.
+
+### What does the PowerShell script do?
+    
+Ideally, you would only need to run `FluentDL_{VERSION}_x64_MSIX.msix`, which opens the official Microsoft Store installer interface. However, the certificate is self-signed because ones from certificate authorities can cost hundreds of dollars per year. The PowerShell script trusts the self-signed certificate on your machine and then runs the MSIX. The <a href="https://superuser.com/questions/463081/adding-self-signed-certificate-to-trusted-root-certificate-store-using-command-l">manual way</a> of trusting a certificate is more work. This is also why if you have already run the script through option 1 or 2 (trusted the certificate), you can directly run the MSIX in the future. 
