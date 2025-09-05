@@ -1,4 +1,4 @@
-## Search 
+# Search 
 ### Search Bar
 You may either search regular queries, or put a link to the playlist/song.
 
@@ -39,7 +39,7 @@ You may directly download songs from the Preview buttons, or press `Add to Queue
 - Downloading albums and cover art is supported. Covert art downloading only happens if Album Subfolders is enabled (`Downloads > Subfolder Options > Album Subfolder Options`).
 <img width="475" height="593" alt="image" src="https://github.com/user-attachments/assets/196af793-b8c1-42e5-9aec-ab52ad132748" />
 
-## Local Explorer
+# Local Explorer
 To get started, add audio files using `Add folder` or `Add files`. You may additional use the `Add X to queue` button.
 
 ### Metadata Editing
@@ -75,7 +75,7 @@ Files can be upsampled, meaning that the listed bitrate may be inaccurate. [Here
 ### Audio Format Conversions
 TODO.
 
-## Queue
+# Queue
 Tracks are added from the Search or Local Explorer page.
 
 ### Convert
