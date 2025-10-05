@@ -25,7 +25,7 @@ For Spotify, you may bundle developer API keys by creating the file `Assets/keys
   "spot_secret": [ "secret1", "secret2"]
 }
 ```
-You may add any number of id/secret pairs into the lists, but the indices must match (first id corresponds to first secret). To create the encrypted string, feed the above JSON text into the AesHelper encrypter class included.
+You may add any number of id/secret pairs into the lists, but the indices must match (first id corresponds to first secret). To create the encrypted string, feed the above JSON text into the AesHelper encrypter class included. Do not store important API keys using this method, as the AesHelper secrets   could be reverse engineered.
 
 ## Publishing
 TODO
