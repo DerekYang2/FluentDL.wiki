@@ -26,6 +26,7 @@ For Spotify, you may bundle developer API keys by creating the file `Assets/keys
 }
 ```
 You may add any number of id/secret pairs into the lists, but the indices must match (first id corresponds to first secret).
+The json above must then be encrypted using the AesHelper.
 
 ## Publishing
 TODO
