@@ -1,9 +1,11 @@
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
-If you are updating FluentDL, directly run `FluentDL_{VERSION}_x64_MSIX.msix` (recommended) **or** follow one of the options below.
+If you are **updating** FluentDL, simply run the installer `FluentDL_{VERSION}_x64_MSIX.msix`.
 
-If this is your **first** installation, you **must** follow one of the options below.
+If this is your **first** installation, you must follow one of the options below.
 
+
+# First Time Installation
 Before starting, open the Windows Settings app and enable developer mode: `Settings > For developers > Developer Mode`.
 
 In either option, opening FluentDL may prompt you to install the .NET Runtime. After downloading and installing it from the Microsoft page, simply open FluentDL again and it should work.
