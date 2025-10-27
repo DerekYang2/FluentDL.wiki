@@ -17,7 +17,7 @@ In the root folder inside of the zip, you should see an `Install.ps1` file and o
 
 Right click on `Install.ps1` (in File Explorer) and press `Run with PowerShell`.
 
-See this video below for option 1. If the console is not moving/display anything, you may have to press enter.
+See this video below for option 1. If the console is not moving/display anything, keep pressing space/enter.
 
 https://github.com/user-attachments/assets/3c43cb37-2d8f-4abf-bbab-e98eb137d456
 
@@ -34,6 +34,10 @@ Alternatively, run the command replacing `PATH` with the full path to the instal
 ```powershell.exe -executionpolicy unrestricted PATH```
 
 The application is now installed, and you should be able to find "FluentDL" with Search or in your Apps list.
+
+If the console is not moving/display anything, keep pressing space/enter. A pop-up may appear where you have to enter `y` for yes. This popup explains the certificate trusting process and how to remove it after installation if you are concerned about security.
+
+https://github.com/user-attachments/assets/e461352c-6bc3-4840-ac60-bbe8b51df490
 
 ### What does the PowerShell script do?
     
