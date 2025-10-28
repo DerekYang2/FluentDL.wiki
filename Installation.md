@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/e461352c-6bc3-4840-ac60-bbe8b51df490
 
 The popup explains the certificate trusting process and how to remove it after installation if you are concerned about security. 
 
-If you remove the certificate after installation, you will need to run the scripts again. MSIX installation only works if the certificate is in your machine.
+If you remove the certificate after installation, you will need to run the scripts again for updates. MSIX installation only works if the certificate is in your machine.
 
 
 ### What does the PowerShell script do?
