@@ -1,6 +1,8 @@
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
-If you are **updating** FluentDL, simply run the installer `FluentDL_{VERSION}_x64_MSIX.msix`.
+If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the files after installation.
+
+<img width="1283" height="456" alt="image" src="https://github.com/user-attachments/assets/d3974ede-4354-4cd6-9e04-800978fa18be" />
 
 If this is your **first** installation, you must follow one of the options below.
 
@@ -8,7 +10,7 @@ If this is your **first** installation, you must follow one of the options below
 # First Time Installation
 **IMPORTANT:** Before starting, open the Windows Settings app and enable developer mode: `Settings > For developers > Developer Mode`. This is required for both options.
 
-In either option, opening FluentDL may prompt you to install the .NET Runtime. After downloading and installing it from the Microsoft page, simply open FluentDL again and it should work.
+In either option, opening FluentDL may prompt you to install the .NET Runtime. After downloading and runner the installer from the Microsoft page, simply open FluentDL again and it should work.
 
 ### Option 1
 This method works if running scripts is enabled: `Settings > For developers > PowerShell`. 
@@ -35,9 +37,16 @@ Alternatively, run the command replacing `PATH` with the full path to the instal
 
 The application is now installed, and you should be able to find "FluentDL" with Search or in your Apps list.
 
-If the console is not moving/display anything, keep pressing space/enter. A pop-up may appear where you have to enter `y` for yes. This popup explains the certificate trusting process and how to remove it after installation if you are concerned about security.
+If the console is not moving/display anything, keep pressing space/enter. A pop-up may appear where you have to enter `y` for yes. 
 
 https://github.com/user-attachments/assets/e461352c-6bc3-4840-ac60-bbe8b51df490
+
+**Extra notes:**
+
+The popup explains the certificate trusting process and how to remove it after installation if you are concerned about security. 
+
+If you remove the certificate after installation, you will need to run the scripts again. MSIX installation only works if the certificate is in your machine.
+
 
 ### What does the PowerShell script do?
     
