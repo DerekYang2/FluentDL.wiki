@@ -23,10 +23,10 @@ In the zip folder, there will be a `.cer` security certificate file.
 3. For Certificate Store, choose `Place all certificates in the following store`, then press `Browse...`.
 4. In the popup, select `Trusted Root Certification Authorities`.
 5. Click `Next` and wait for an import success popup.
-6. You may run `FluentDL_{VERSION}_x64_MSIX.msix` directly from now on.
 
 https://github.com/user-attachments/assets/58c5f367-fd9b-4800-bffc-55707c1ffb1b
 
+The certificate is now trusted, and you may run `FluentDL_{VERSION}_x64_MSIX.msix` directly from now on.
 
 ## Using Scripts
 
