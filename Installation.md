@@ -1,6 +1,8 @@
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
 # Updating FluentDL
+There is no need to uninstall the existing FluentDL.
+
 If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the zip files after installation.
 
 <img alt="image" src="https://github.com/user-attachments/assets/d3974ede-4354-4cd6-9e04-800978fa18be" />
