@@ -5,12 +5,14 @@ If you are **updating** FluentDL, simply double click the installer `FluentDL_{V
 
 <img alt="image" src="https://github.com/user-attachments/assets/d3974ede-4354-4cd6-9e04-800978fa18be" />
 
-If this is your **first** installation, you must follow one of the options below.
+If this is your **first** installation, you must follow one of the options below (whichever you find easiest). The first time installation process needs to be done only once.
 
 
 # First Time Installation
 
-The first installation requires trusting the certificate, which can be done through user interface or running scripts. If you are not familiar with powershell, using UI is an easier alternative.
+The first installation requires trusting the certificate, which can be done through user interface or running scripts. If you are not familiar with powershell, using GUI is an easier alternative.
+
+After installaing, FluentDL may prompt you to install the .NET Runtime. After downloading and runner the installer from the Microsoft page, simply open FluentDL again and it should work.
 
 ## Using GUI
 
@@ -29,8 +31,6 @@ https://github.com/user-attachments/assets/58c5f367-fd9b-4800-bffc-55707c1ffb1b
 ## Using Scripts
 
 **IMPORTANT:** Before starting, open the Windows Settings app and enable developer mode: `Settings > For developers > Developer Mode`. This is required for both options.
-
-In either option, opening FluentDL may prompt you to install the .NET Runtime. After downloading and runner the installer from the Microsoft page, simply open FluentDL again and it should work.
 
 ### Option 1
 This method works if running scripts is enabled: `Settings > For developers > PowerShell`. 
