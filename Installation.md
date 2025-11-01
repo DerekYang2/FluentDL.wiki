@@ -26,7 +26,7 @@ In the zip folder, there will be a `.cer` security certificate file.
 
 https://github.com/user-attachments/assets/58c5f367-fd9b-4800-bffc-55707c1ffb1b
 
-The certificate is now trusted, and you may run `FluentDL_{VERSION}_x64_MSIX.msix` directly from now on.
+The certificate is now trusted, and you may run `FluentDL_{VERSION}_x64_MSIX.msix` directly, even for future releases.
 
 ## Using Scripts
 
