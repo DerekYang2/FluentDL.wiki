@@ -1,6 +1,7 @@
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
-If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the files after installation.
+# Updating FluentDL
+If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the zip files after installation.
 
 <img alt="image" src="https://github.com/user-attachments/assets/d3974ede-4354-4cd6-9e04-800978fa18be" />
 
@@ -8,6 +9,25 @@ If this is your **first** installation, you must follow one of the options below
 
 
 # First Time Installation
+
+The first installation requires trusting the certificate, which can be done through user interface or running scripts. If you are not familiar with powershell, using UI is an easier alternative.
+
+## Using GUI
+
+In the zip folder, there will be a `.cer` security certificate file. 
+
+1. Double click to open the certificate file and press `Install Certificate...`. 
+2. For Store Location, choose `Local Machine`.
+3. For Certificate Store, choose `Place all certificates in the following store`, then press `Browse...`.
+4. In the popup, select `Trusted Root Certification Authorities`.
+5. Click `Next` and wait for an import success popup.
+6. You may run `FluentDL_{VERSION}_x64_MSIX.msix` directly from now on.
+
+https://github.com/user-attachments/assets/58c5f367-fd9b-4800-bffc-55707c1ffb1b
+
+
+## Using Scripts
+
 **IMPORTANT:** Before starting, open the Windows Settings app and enable developer mode: `Settings > For developers > Developer Mode`. This is required for both options.
 
 In either option, opening FluentDL may prompt you to install the .NET Runtime. After downloading and runner the installer from the Microsoft page, simply open FluentDL again and it should work.
