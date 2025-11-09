@@ -13,6 +13,15 @@ To obtain a Qobuz id and token, log into [https://play.qobuz.com/](https://play.
 
 ![image](https://github.com/user-attachments/assets/f308b812-2e47-4888-96a9-459eb9cd6c90)
 
+### Qobuz App Id and App Secret
+Every id and token (your user account) is tied to an app id and secret (qobuz web player values).
+
+However, the web player changes app id/secret every once in a while. This changes the id/token for all users. Before this release, you would need to go back into the browser to get your new id/token values.
+
+To get around this, you can now save an app id/secret alongside your id/token. Now, even if the app id/secret changes, your old id/token remains working with the old app id/secret that you saved.
+
+**TLDR:** To keep your id/token working for longer, press `Capture Current App ID/Secret` on the same day you get your id/token from the browser. Remember to hit Save.
+
 ## Spotify
 FluentDL will automatically grab an access token from your local cookies. However, if you are not logged into the web player or there are auth issues, you may resort to developer API tokens. 
 
