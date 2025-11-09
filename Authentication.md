@@ -20,7 +20,7 @@ However, the web player changes app id/secret every once in a while. This change
 
 To get around this, you can now save an app id/secret alongside your id/token. Now, even if the app id/secret changes, your old id/token remains working with the old app id/secret that you saved.
 
-**TLDR:** To keep your id/token working for longer, press `Capture Current App ID/Secret` on the same day you get your id/token from the browser. Remember to hit Save.
+**TLDR:** If you don't want to manually get id/token values every once in a while, press `Capture Current App ID/Secret` on the same day you get your id/token from the browser. Remember to hit Save.
 
 ## Spotify
 FluentDL will automatically grab an access token from your local cookies. However, if you are not logged into the web player or there are auth issues, you may resort to developer API tokens. 
