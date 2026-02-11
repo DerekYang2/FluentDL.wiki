@@ -1,5 +1,8 @@
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
+# NEW INSTALLATION METHOD
+From version `3.3.0.0` onward, FluentDL can be installed from just double clicking the `install_fluendl.cmd` batch script.
+
 # Updating FluentDL
 There is no need to uninstall the existing FluentDL.
 
