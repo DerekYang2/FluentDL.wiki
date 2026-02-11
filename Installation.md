@@ -2,6 +2,7 @@ To install the app, download the first zip from [Releases](https://github.com/De
 
 # NEW INSTALLATION METHOD
 From version `3.3.0.0` onward, FluentDL can be installed from just double clicking the `install_fluendl.cmd` batch script.
+The cmd batch runs the following command: `Add-AppxPackage -Path PATH_TO_MSIX -AllowUnsigned` with powershell/cmd as administrator. If the cmd fails, alternatively try running this command manually with administrator powershell/cmd.
 
 # Updating FluentDL
 There is no need to uninstall the existing FluentDL.
