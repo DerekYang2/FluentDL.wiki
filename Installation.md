@@ -1,11 +1,20 @@
+There are two ways to install FluentDL.
+
+# 1. Microsoft Store (Recommended)
+
+<a href="https://apps.microsoft.com/detail/9mx44km97x7x?referrer=appbadge&cid=Github&mode=full" target="_blank"  rel="noopener noreferrer">
+	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
+</a>
+
+You can download directly from the [Microsoft Store](https://apps.microsoft.com/detail/9mx44km97x7x?referrer=appbadge&cid=Github&mode=full) for easier updates.
+
+# 2. New Sideloading Method
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
 
-# NEW INSTALLATION METHOD
 From version `3.3.0.0` onward, FluentDL can be installed from just double clicking the `install_fluendl.cmd` batch script.
 The cmd batch runs the following command: `Add-AppxPackage -Path PATH_TO_MSIX -AllowUnsigned` with powershell/cmd as administrator. If the cmd fails, alternatively try running this command manually with administrator powershell/cmd.
 
-# Updating FluentDL
-There is no need to uninstall the existing FluentDL.
+# 3. Old Sideloading Method
 
 If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the zip files after installation.
 
@@ -14,13 +23,13 @@ If you are **updating** FluentDL, simply double click the installer `FluentDL_{V
 If this is your **first** installation, you must follow one of the options below (whichever you find easiest). The first time installation process needs to be done only once.
 
 
-# First Time Installation
+## First Time Installation
 
 The first installation requires trusting the certificate, which can be done through user interface or running scripts. If you are not familiar with powershell, using GUI is an easier alternative.
 
 After installaing, FluentDL may prompt you to install the .NET Runtime. After downloading and runner the installer from the Microsoft page, simply open FluentDL again and it should work.
 
-## Using GUI
+### Using GUI
 
 In the zip folder, there will be a `.cer` security certificate file. 
 
@@ -34,11 +43,11 @@ https://github.com/user-attachments/assets/58c5f367-fd9b-4800-bffc-55707c1ffb1b
 
 The certificate is now trusted, and you may run `FluentDL_{VERSION}_x64_MSIX.msix` directly, even for future releases.
 
-## Using Scripts
+### Using Scripts
 
 **IMPORTANT:** Before starting, open the Windows Settings app and enable developer mode: `Settings > For developers > Developer Mode`. This is required for both options.
 
-### Option 1
+#### Option 1
 This method works if running scripts is enabled: `Settings > For developers > PowerShell`. 
 
 In the root folder inside of the zip, you should see an `Install.ps1` file and other files such as `FluentDL_{VERSION}_x64_MSIX.msix`. 
@@ -49,7 +58,7 @@ See this video below for option 1. If the console is not moving/display anything
 
 https://github.com/user-attachments/assets/3c43cb37-2d8f-4abf-bbab-e98eb137d456
 
-### Option 2
+#### Option 2
 
 This method works regardless if scripts is enabled. 
 
@@ -72,8 +81,3 @@ https://github.com/user-attachments/assets/e461352c-6bc3-4840-ac60-bbe8b51df490
 The popup explains the certificate trusting process and how to remove it after installation if you are concerned about security. 
 
 If you remove the certificate after installation, you will need to run the scripts again for updates. MSIX installation only works if the certificate is in your machine.
-
-
-### What does the PowerShell script do?
-    
-Ideally, you would only need to run `FluentDL_{VERSION}_x64_MSIX.msix`, which opens the official Microsoft Store installer interface. However, the certificate is self-signed because ones from certificate authorities can cost hundreds of dollars per year. The PowerShell script trusts the self-signed certificate on your machine and then runs the MSIX. The manual way of trusting a certificate (the GUI option) might be more work if you have experience with cli/scripts. This is also why if you have already run the script through option 1 or 2 (trusted the certificate), you can directly run the MSIX in the future. 
