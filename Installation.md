@@ -10,6 +10,7 @@ You can download directly from the [Microsoft Store](https://apps.microsoft.com/
 
 ## Updating
 You can update FluentDL through the Microsoft Store app by checking `Downloads` or `Library` section.
+
 <img width="83" height="225" alt="image" src="https://github.com/user-attachments/assets/7df878dc-ef1f-4de9-aa4f-258593a42faa" />
 
 
