@@ -13,6 +13,7 @@ You can update FluentDL through the Microsoft Store app by checking `Downloads` 
 
 <img width="83" height="225" alt="image" src="https://github.com/user-attachments/assets/7df878dc-ef1f-4de9-aa4f-258593a42faa" />
 
+In the FluentDL settings page, you can check your version in the `About` section at the very bottom.
 
 # 2. New Sideloading Method
 To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
