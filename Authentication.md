@@ -60,7 +60,7 @@ For more details on obtaining these tokens, visit the [official documentation](h
 
 There are currently two ways to load a playlists.
 
-1. The official API. This unfortunately has been restricted to only playlists you own or that you are a collaborator of. The benefit is FluentDL can see your private playlists and is more stable (break less often). It is better for large playlist conversions because the loaded tracks contain ISRC automatically.
+1. The official API (OAuth). This unfortunately has been restricted to only playlists you own or that you are a collaborator of. The benefit is FluentDL can see your private playlists and is more stable (break less often). It is better for large playlist conversions because the loaded tracks contain ISRC automatically.
 
 2. Web player workaround. This uses the web player (with no account in particular) and can load any public playlists. It additionally doesn't require any setup or access prompt. However, it does not contain ISRC, which must be looked up separately during conversion.
 
