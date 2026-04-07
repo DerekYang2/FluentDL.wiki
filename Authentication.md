@@ -25,7 +25,9 @@ To get around this, you can now save an app id/secret alongside your id/token. N
 ## Spotify
 FluentDL will automatically grab an access token from your local cookies. However, if you are not logged into the web player or there are auth issues, you may resort to developer API tokens. 
 
-This method is guaranteed to work and is more reliable. These tokens (client ID and client secret) can be created for free through the Spotify Developer Dashboard. 
+This method is guaranteed to work and is more reliable. 
+
+Unfortunately, as of Feb 2026, these tokens (client ID and client secret) are only usable when you have an active Spotify Premium subscription.
 
 ### Step 1. Create an app
 An app provides the `Client ID` and `Client Secret` needed to request an access token.
@@ -34,9 +36,10 @@ To create an app, go to [your Dashboard](https://developer.spotify.com/dashboard
 
 - App Name: enter any value you wish
 - App Description: enter any value you wish
-- Redirect URI: Does not matter
-
-Finally, check the Developer Terms of Service checkbox and tap on the `Create` button.
+- Redirect URI: Enter the value found in FluentDL settings tab under Spotify (`http://127.0.0.1:5543/callback`)
+  - <img width="1002" height="204" alt="image" src="https://github.com/user-attachments/assets/4e0e9f62-499b-4932-8891-9b137c1c86d4" />
+- Which API/SDKs are you planning to use: select Web API
+  - <img width="722" height="208" alt="image" src="https://github.com/user-attachments/assets/e1223ef8-1911-4acf-a009-d85dcf3a5a06" />
 
 ### Step 2. Copy access token
 In order to request the access token you need to get your Client_ID and Client Secret:
@@ -52,3 +55,16 @@ The Client ID can be found here. The Client Secret can be found behind the `View
 Then, you may enter these two values into FluentDL. 
 
 For more details on obtaining these tokens, visit the [official documentation](https://developer.spotify.com/documentation/web-api/tutorials/getting-started). 
+
+### About Playlists
+
+There are currently two ways to load a playlists.
+
+1. The official API. This unfortunately has been restricted to only playlists you own or that you are a collaborator of. The benefit is FluentDL can see your private playlists and is more stable (break less often). It is better for large playlist conversions because the loaded tracks contain ISRC automatically.
+
+2. Web player workaround. This uses the web player (with no account in particular) and can load any public playlists. It additionally doesn't require any setup or access prompt. However, it does not contain ISRC, which must be looked up separately during conversion.
+
+If you have spotify premium, you can check this setting and ensure the redirect URI is in your app to see private playlists and load with the official API:
+<img width="331" height="156" alt="image" src="https://github.com/user-attachments/assets/3ca5b7c2-b7d3-4c79-8943-e9ade619c666" />
+
+Any playlists that you do not own or are not a collaborator of will fallback to method 2.
