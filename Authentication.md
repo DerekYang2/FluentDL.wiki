@@ -57,15 +57,18 @@ Then, you may enter these two values into FluentDL.
 For more details on obtaining these tokens, visit the [official documentation](https://developer.spotify.com/documentation/web-api/tutorials/getting-started). 
 
 ### About Playlists
+There are two ways FluentDL can access spotify:
+1. Official API
+2. Web player workaround
 
-There are currently two ways to load a playlists.
+The second method does not require any setup and works out of the box. However, these are the downsides:
+- Has a higher chance of breaking when the web player changes
+- ISRCs are not available and are looked up with third-party sources during conversions. While this is decently fast, it is another point of failure and can have rate limiting issues as they must be looked up individually per track (1000 tracks = 1000 lookups)
 
-1. The official API (OAuth). This unfortunately has been restricted to only playlists you own or that you are a collaborator of. The benefit is FluentDL can see your private playlists and is more stable (break less often). It is better for large playlist conversions because the loaded tracks contain ISRC automatically.
+The official API search/playlist responses come with the ISRCs directly and also support private playlists if you setup the redirect URI. However, these are the downsides:
+- Requires you to hold a Spotify premium subscription.
+- You can only load playlists that you own or are a collaborator of. 
 
-2. Web player workaround. This uses the web player (with no account in particular) and can load any public playlists. It additionally doesn't require any setup or access prompt. However, it does not contain ISRC, which must be looked up separately during conversion.
-
-If you have Spotify premium, you can check this setting and ensure the redirect URI is in your app to see private playlists and load with the official API:
+If you want to load private playlists, remember to turn on the private playlist setting in the setting page under Spotify. This will attempt to use the official API to load playlists first before falling back to the web player workaround. Thus, if you already have Spotify premium, it doesn't hurt to use the official API.
 
 <img width="331" height="156" alt="image" src="https://github.com/user-attachments/assets/3ca5b7c2-b7d3-4c79-8943-e9ade619c666" />
-
-For any playlists that you do not own or are not a collaborator, FluentDL will fallback to method 2.
