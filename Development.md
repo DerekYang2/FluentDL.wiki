@@ -14,18 +14,7 @@ Read more about the package and installation instructions [here](https://dev.azu
 
 To run the application, hit the `FluentDL (Package)` play button. To deploy the application, follow `Project > Publish > Create App Packages` and sign it with a certificate. 
 
-Cloning the repo may take a while because it is bundled with FFmpeg and Spek. The pre-built FFmpeg executable is found at [./FluentDL/Assets/ffmpeg/bin](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL/Assets/ffmpeg/bin/ffmpeg.exe) and contains many additional codecs, such as libopus and libvorbis. 
-
-## Bundling Keys
-For Spotify, you may bundle developer API keys by creating the file `Assets/keys.txt`. The text file should contain an encrypted string. The decrypted string in `keys.txt` must follow this format:
-
-```
-{
-  "spot_id": [ "id1", "id2"],
-  "spot_secret": [ "secret1", "secret2"]
-}
-```
-You may add any number of id/secret pairs into the lists, but the indices must match (first id corresponds to first secret). To create the encrypted string, feed the above JSON text into the AesHelper encrypter class included. Do not store important API keys using this method, as the AesHelper secrets   could be reverse engineered.
+Cloning the repo may take a while because it is bundled with FFmpeg. The pre-built FFmpeg executable is found at [./FluentDL/Assets/ffmpeg/bin](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL/Assets/ffmpeg/bin/ffmpeg.exe) and contains many additional codecs, such as libopus and libvorbis. 
 
 ## Publishing
 TODO
