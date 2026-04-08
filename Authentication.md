@@ -62,7 +62,7 @@ There are two ways FluentDL can access spotify:
 2. Web player workaround
 
 The second method does not require any setup and works out of the box. However, these are the downsides:
-- Has a higher chance of breaking when the web player changes. The official API is more stable and rarely has breaking changes.
+- Has a higher chance of breaking when the web player changes.
 - ISRCs are not available and are looked up with third-party sources during conversions. While this is decently fast, it is another point of failure and can have rate limiting issues as they must be looked up individually per track (1000 tracks = 1000 lookups)
 
 The official API search/playlist responses come with the ISRCs directly and also support private playlists if you setup the redirect URI. However, these are the downsides:
