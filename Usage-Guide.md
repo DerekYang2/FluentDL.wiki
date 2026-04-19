@@ -83,14 +83,14 @@ Tracks are added from the Search or Local Explorer page.
 ### Convert
 The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download.
 
-Example workflow:
-1. Spotify -> Qobuz
-2. Spotify -> YouTube (to clean the remaining failures)
-3. Qobuz, YouTube -> Local
-
 You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
  
 <img width="345" height="412" alt="image" src="https://github.com/user-attachments/assets/a8793223-19d3-41ca-8236-9b10ebea2c40" />
+
+Example workflow to download spotify playlists (and you have Qobuz premium):
+1. Spotify -> Qobuz
+2. Spotify -> YouTube (try to cleanup the failures). If any Spotify tracks still remain, you may have to find them manually.
+3. Qobuz, YouTube -> Local. 
 
 Note that conversions do not always work because identical tracks cannot be found. The best is ISRC matching, which is a unique identifier given to releases. If an exact ISRC match cannot be found, FluentDL will resort to attempted matching looking at metadata, such as titles/artist names/album name/etc. However, this is not perfect and mistakes can occur.
 
@@ -107,11 +107,16 @@ After conversion, a result may either be success, warning, or error. Press on th
 The status code colors will remain as notification circles on the corner of the album art (green, yellow, and red respectively).
 
 ### Downloading
-After using the Convert function to your desire, you may then proceed with downloading.
+After using the Convert function to your desire, you may then proceed with downloading. There are two ways to download:
 
-The download button downloads all tracks in the Queue if possible, and replaces them with the downloaded local files. This allows you to inspect and perform spectral analysis (Spek) on the downloads if needed. Similar to local explorer, run Spek by pressing `Analyze` in the Preview Sidebar.
+1. Convert output as `local`
+2. Download button (equivalent to convert all input sources -> local)
 
-Downloads may fail or only be previews if improper authentication/account type is used. 
+The first option is useful if you only want to download certain sources in the Queue.
+
+After downloading is complete, the queue item will be replaced by the local downloaded track. This allows you to inspect and perform spectral analysis on the downloads or preview them.
+
+Here are the required credentials/accounts for downloading:
 
 <table>
   <tr>
