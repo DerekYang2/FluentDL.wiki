@@ -14,7 +14,7 @@ Read more about the package and installation instructions [here](https://dev.azu
 
 To run the application, hit the `FluentDL (Package)` play button. To deploy the application, follow `Project > Publish > Create App Packages` and sign it with a certificate. 
 
-Cloning the repo may take a while because it is bundled with FFmpeg. The pre-built FFmpeg executable is found at [./FluentDL/Assets/ffmpeg/bin](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL/Assets/ffmpeg/bin/ffmpeg.exe) and contains many additional codecs, such as libopus and libvorbis. 
+Cloning the repo may take a while because it is bundled with FFmpeg. The pre-built FFmpeg executable is found at [./FluentDL/Assets/ffmpeg/bin](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL/Assets/ffmpeg/bin/ffmpeg.exe) and contains additional codecs, such as libopus and libvorbis. 
 
 ## Publishing
 TODO
