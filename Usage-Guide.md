@@ -81,7 +81,12 @@ This does not remove the old files.
 Tracks are added from the Search or Local Explorer page.
 
 ### Convert
-The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download. The converted tracks remain in the Queue, replacing the old ones.
+The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download.
+
+Example workflow:
+1. Spotify -> Qobuz
+2. Spotify -> YouTube (to clean the remaining failures)
+3. Qobuz -> Local
 
 You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
  
