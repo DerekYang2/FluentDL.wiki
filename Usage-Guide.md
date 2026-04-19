@@ -60,20 +60,22 @@ Example below:
 Finally, remember to press save to apply the changes. It will automatically reload the updated file in local explorer page. It is recommended to not have these tracks playing in an app, which could lock the files.
 
 ### Spectral Analysis
-[Spek](https://github.com/alexkay/spek) comes bundled with FluentDL. Press the `Analyze` button in the Preview toolbar:
+Press the `Analyze` button in the Preview toolbar. If the Analyze button is hidden, you may need to press the 3 dots to see more or resize your window.
 
-<img width="362" height="128" alt="image" src="https://github.com/user-attachments/assets/171074e4-b0a3-4811-8911-e9613a79f1bb" />
+This will open a popup that shows the spectrogram (generated through FFmpeg).
 
-If it is hidden, you may need to press the 3 dots to see more or resize your window.
+<img alt="image" src="https://github.com/user-attachments/assets/d698dbc5-144e-4d29-a1f0-bcf442d5bc82" />
 
-This button will open the current file in Spek:
+You may zoom into different areas by holding Ctrl and scrolling. On touchpads, pinching and typical zoom gestures are supported.
 
-<img width="610" height="353" alt="image" src="https://github.com/user-attachments/assets/37f80ca0-a82a-4e72-ab07-8dff4b1086d4" />
-
-Files can be upsampled, meaning that the listed bitrate may be inaccurate. [Here is a blog](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/) I found that decently explains how to use Spek to analyze files. 
+Files can be upsampled, meaning that the listed bitrate may be inaccurate. Spectrograms help determine if a file is truly lossless and the approximate quality if it isn't. [Here is a blog](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/) that explains how to interpret spectrograms. 
 
 ### Audio Format Conversions
-TODO.
+Press the `Convert` button, select the output location and settings, and watch the progress live. Some formats support VBR (variable bit rate), which can provide similar audio quality for less size. You can use the spectrogram viewer after to analyze how different bitrates/formats affect quality.
+
+This does not remove the old files.
+
+<img width="987" height="811" alt="image" src="https://github.com/user-attachments/assets/dcbf160d-740d-4ff1-9f18-c14efd491fba" />
 
 # Queue
 Tracks are added from the Search or Local Explorer page.
