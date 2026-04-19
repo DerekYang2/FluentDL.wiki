@@ -1,142 +1,129 @@
-# Search 
-### Search Bar
-You may either search regular queries, or put a link to the playlist/song.
+# 1. Search
 
-For regular queries, you may select the source to search from.
+## 1.1 Search Bar
+You may either search regular queries or paste a link to a specific playlist/song.
 
-![image](https://github.com/user-attachments/assets/04bd870c-528c-417b-97c0-b773e5497df2)
+### Regular Queries
+Select the source to search from using the **Source** dropdown menu. This allows you to target specific platforms like Deezer, Qobuz, Spotify, or YouTube.
 
-If you cannot find the track with the built-in search, you can resort to URLs from online. All web players have options to copy song links. For example, in the [Qobuz web player](https://play.qobuz.com/), press the three dots beside a track and then `Share`:
-
-![image](https://github.com/user-attachments/assets/72b51d19-4674-48fa-8479-149290950320)
+![Search Interface and Source Dropdown](https://github.com/user-attachments/assets/04bd870c-528c-417b-97c0-b773e5497df2)
 
 
-Links of albums, playlists, and single tracks can be directly entered in the search bar (even if the source dropdown does not match).
+### URL Support
+If you cannot find a track with the built-in search, you can use URLs from online web players. All web players have options to copy song links. For example, in the [Qobuz web player](https://play.qobuz.com/), press the **three dots** beside a track and then **Share**.
 
-![image](https://github.com/user-attachments/assets/53e2ee89-f3e8-4222-9651-c7905ffcc225)
+![Sharing Links from Web Players](https://github.com/user-attachments/assets/72b51d19-4674-48fa-8479-149290950320)
 
-### Advanced Search
-Search with filters on artists, album, and song title. Not all fields are required, you may choose which filter(s) to apply. Search filters are officially supported for Deezer and Spotify. Qobuz and YouTube are manually implemented and may have worse results. 
+### Universal Input
+Links to albums, playlists, and single tracks can be entered directly in the search bar. The app will automatically parse the link even if the **Source** dropdown does not match the link's origin.
 
-<img width="119" height="46" alt="image" src="https://github.com/user-attachments/assets/dd0d0f9e-a311-4131-a4ff-7ef88f9cb1e3" />
+![Universal Link Results](https://github.com/user-attachments/assets/53e2ee89-f3e8-4222-9651-c7905ffcc225)
 
-### Preview (Sidebar)
-The buttons on the top are self-explanatory. Note, there is a knob on the edge which you can hold and drag to resize the preview:
+## 1.2 Advanced Search
+Search with filters on artists, album, and song title. Not all fields are required; you may choose which filter(s) to apply. 
 
-![image](https://github.com/user-attachments/assets/826457c2-a080-4bbc-a8c4-8fd3a19a0ced)
+> **Note:** Search filters are officially supported for **Deezer** and **Spotify**. **Qobuz** and **YouTube** are manually implemented and may have inconsistent results.
 
-You may directly download songs from the Preview buttons, or press `Add to Queue` if you wish to convert it to a different source or download multiple tracks. 
-
-### Album Objects
-- Album objects, can be enabled via the search source dropdown `Album Mode` and only exist in the Search page for now. 
-- Album mode causes searches to show albums instead of single tracks. You may then select to open them in preview sidebar, similar to tracks. From there, you can download the album or add to queue. Adding an album to queue adds all the album tracks to queue.
-<img width="704" height="406" alt="image" src="https://github.com/user-attachments/assets/3455834b-eeb9-4b73-b2d3-80ae732748e4" />
+<img width="765" height="100" alt="image" src="https://github.com/user-attachments/assets/504502e6-e9ab-43b6-a032-5203b5f7eafd" />
 
 
-### Differences with Album Objects
-- Clicking into an album will show its metadata and tracklist in the preview sidebar.
-- Selecting a track in the preview sidebar tracklist will play the song preview.
-- Downloading albums and cover art is supported. Covert art downloading only happens if Album Subfolders is enabled (`Downloads > Subfolder Options > Album Subfolder Options`).
-<img width="475" height="593" alt="image" src="https://github.com/user-attachments/assets/196af793-b8c1-42e5-9aec-ab52ad132748" />
+## 1.3 Preview (Sidebar)
+<img align="right" src="https://github.com/user-attachments/assets/0691355b-7051-4bc9-b4a4-78bded07c801">
 
-# Local Explorer
-To get started, add audio files using `Add folder` or `Add files`. You may additional use the `Add X to queue` button.
+The buttons on the top are self-explanatory. Note that there is a **knob** on the edge of the sidebar which you can hold and drag to resize the preview pane.
 
-### Metadata Editing
-Click on a file in the list to open the Preview sidebar. The toolbar should have an `Edit` button:
+* **Direct Download:** Download songs immediately from the Preview buttons.
+* **Add to Queue:** Use this if you wish to convert the track to a different source or download multiple tracks later.
 
-<img width="393" height="62" alt="image" src="https://github.com/user-attachments/assets/c17f2df4-b455-47a7-b956-533fa558be90" />
 
-This opens a menu to edit different fields and even change the cover art. 
+## 1.4 Album Objects
+* **Album Mode:** This can be enabled via the search source dropdown. Currently, this mode only exists on the Search page.
+* **Functionality:** Album mode causes searches to show full albums instead of single tracks. Selecting an album opens it in the preview sidebar. 
+* **Batch Actions:** Adding an album to the queue automatically adds every track from that album.
 
-Press `Add cover art` to browse for an image file, otherwise the image will not be changed.
+<img width="704" height="406" alt="Album Mode Results" src="https://github.com/user-attachments/assets/3455834b-eeb9-4b73-b2d3-80ae732748e4" />
 
-For field lists such as artist or genres, `;` is typically used to seperate fields.
+### Features Unique to Albums
+* **Metadata & Tracklists:** Clicking into an album displays its metadata and tracklist in the preview sidebar.
+* **Track Previews:** Selecting a track within the sidebar tracklist will play a preview of that specific song.
+* **Cover Art:** To download cover art, ensure **Album Subfolders** is enabled in:
+  `Downloads > Subfolder Options > Album Subfolder Options`.
 
-Example below:
+<img width="475" height="593" alt="Album Preview Details" src="https://github.com/user-attachments/assets/196af793-b8c1-42e5-9aec-ab52ad132748" />
 
-<img width="695" height="510" alt="image" src="https://github.com/user-attachments/assets/e4741391-318b-4f70-b146-6743a2ce352e" />
+---
 
-Finally, remember to press save to apply the changes. It will automatically reload the updated file in local explorer page. It is recommended to not have these tracks playing in an app, which could lock the files.
+# 2. Local Explorer
+To get started, add audio files using **Add folder** or **Add files**. You may additionally use the **Add X to queue** button.
 
-### Spectral Analysis
-Press the `Analyze` button in the Preview toolbar. If the Analyze button is hidden, you may need to press the 3 dots to see more or resize your window.
+## 2.1 Metadata Editing
+Click on a file in the list to open the Preview sidebar. The toolbar contains an **Edit** button:
 
-This will open a popup that shows the spectrogram (generated through FFmpeg).
+<img width="393" height="62" alt="Edit Metadata Button" src="https://github.com/user-attachments/assets/c17f2df4-b455-47a7-b956-533fa558be90" />
 
-<img alt="image" src="https://github.com/user-attachments/assets/d698dbc5-144e-4d29-a1f0-bcf442d5bc82" />
+This opens a menu to edit different fields and change the cover art. 
 
-You may zoom into different areas by holding Ctrl and scrolling. On touchpads, pinching and typical zoom gestures are supported.
+* **Cover Art:** Press **Add cover art** to browse for an image file.
+* **Separators:** For field lists such as artists or genres, use a semicolon (`;`) as a separator.
+* **Saving:** Remember to press **Save** to apply changes. 
 
-Files can be upsampled, meaning that the listed bitrate may be inaccurate. Spectrograms help determine if a file is truly lossless and the approximate quality if it isn't. [Here is a blog](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/) that explains how to interpret spectrograms. 
+> **Tip:** It is recommended to not have these tracks playing in another app while editing, as this could lock the files and prevent saving.
 
-### Audio Format Conversions
-Press the `Convert` button, select the output location and settings, and watch the progress live. Some formats support VBR (variable bit rate), which can provide similar audio quality for less size. You can use the spectrogram viewer after to analyze how different bitrates/formats affect quality.
+<img width="695" height="510" alt="Metadata Editing Menu" src="https://github.com/user-attachments/assets/e4741391-318b-4f70-b146-6743a2ce352e" />
 
-This does not remove the old files.
+## 2.2 Spectral Analysis
+Press the **Analyze** button in the Preview toolbar. If the button is hidden, press the **three dots** or resize your window. This opens a popup showing a spectrogram generated through FFmpeg.
 
-<img width="987" height="811" alt="image" src="https://github.com/user-attachments/assets/dcbf160d-740d-4ff1-9f18-c14efd491fba" />
+* **Zooming:** Hold **Ctrl** and scroll to zoom. Touchpad pinching and standard zoom gestures are supported.
+* **Quality Verification:** Files can be upsampled, meaning bitrate may be inaccurate. Spectrograms help determine if a file is truly lossless. For more info, see [this guide on interpreting spectrograms](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/).
 
-# Queue
-Tracks are added from the Search or Local Explorer page.
+<img alt="Spectrogram View" src="https://github.com/user-attachments/assets/d698dbc5-144e-4d29-a1f0-bcf442d5bc82" />
 
-### Convert
-The conversion menu is for matching between different streaming services. For example, if you want to download a playlist of Spotify tracks, but currently only have Qobuz credentials, you can convert them to Qobuz equivalents, then download.
+## 2.3 Audio Format Conversions
+Press the **Convert** button, select the output location, and adjust settings. Some formats support **VBR (Variable Bit Rate)**, which provides high audio quality with a smaller file size. 
 
-You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
- 
-<img width="345" height="412" alt="image" src="https://github.com/user-attachments/assets/a8793223-19d3-41ca-8236-9b10ebea2c40" />
+> **Note:** This process creates a new file and does not remove the original.
 
-Example workflow to download spotify playlists (and you have Qobuz premium):
-1. Spotify -> Qobuz
-2. Spotify -> YouTube (try to cleanup the failures). If any Spotify tracks still remain, you may have to find them manually.
-3. Qobuz, YouTube -> Local. 
+<img width="987" height="811" alt="Conversion Interface" src="https://github.com/user-attachments/assets/dcbf160d-740d-4ff1-9f18-c14efd491fba" />
 
-Note that conversions do not always work because identical tracks cannot be found. The best is ISRC matching, which is a unique identifier given to releases. If an exact ISRC match cannot be found, FluentDL will resort to attempted matching looking at metadata, such as titles/artist names/album name/etc. However, this is not perfect and mistakes can occur.
+---
 
-#### Status Codes
+# 3. Queue
+Tracks are added to this page from the Search or Local Explorer sections.
 
-After conversion, a result may either be success, warning, or error. Press on the tabs to see the lists:
+## 3.1 Convert
+The conversion menu allows for matching tracks between different streaming services (e.g., matching a Spotify playlist to Qobuz equivalents for high-res downloading).
 
-<img width="507" height="108" alt="image" src="https://github.com/user-attachments/assets/5b93d79c-2e5a-4bd8-9528-a77909b43cb7" />
+**Example Workflow:**
+1. **Spotify -> Qobuz**: Match high-quality versions.
+2. **Spotify -> YouTube**: Cleanup any failures from the first step.
+3. **Qobuz/YouTube -> Local**: Final download.
 
-* Success: An exact match was found using ISRC.
-* Warning: An attempted match was made using metadata.
-* Error: Both methods above failed, thus no match is found.
+**Matching Logic:** FluentDL uses **ISRC matching** (unique identifiers) first. If an exact match is not found, it resorts to metadata matching (titles/artists), which may occasionally result in errors.
 
-The status code colors will remain as notification circles on the corner of the album art (green, yellow, and red respectively).
+<img width="345" height="412" alt="Service Conversion" src="https://github.com/user-attachments/assets/a8793223-19d3-41ca-8236-9b10ebea2c40" />
 
-### Downloading
-After using the Convert function to your desire, you may then proceed with downloading. There are two ways to download:
+## 3.2 Status Codes
+After conversion, results are categorized by tabs. Status colors also appear as circles on the corner of the album art.
 
-1. Convert output as `local`
-2. Download button (equivalent to convert all input sources -> local)
+* **Success (Green):** Exact match found using ISRC.
+* **Warning (Yellow):** Attempted match made using metadata.
+* **Error (Red):** Both methods failed; no match found.
 
-The first option is useful if you only want to download certain sources in the Queue.
+<img width="507" height="108" alt="Status Tabs" src="https://github.com/user-attachments/assets/5b93d79c-2e5a-4bd8-9528-a77909b43cb7" />
 
-After downloading is complete, the queue item will be replaced by the local downloaded track. This allows you to inspect and perform spectral analysis on the downloads or preview them.
+## 3.3 Downloading
+There are two ways to download from the queue:
+1. Set **Convert output** as `local`.
+2. Use the **Download button** (converts all input sources to local files).
 
-Here are the required credentials/accounts for downloading:
+Once complete, the queue item is replaced by the local file, allowing for spectral analysis or previewing.
 
-<table>
-  <tr>
-    <td><strong>Service</strong></td>
-    <td><strong>Downloads</strong></td>
-  </tr>
-  <tr>
-    <td>Youtube</td>
-    <td>No Authentication Required (128 kbps OPUS, similar to 192kbps MP3)</td>
-  </tr>
-  <tr>
-    <td>Deezer</td>
-    <td>Free Account (128 kbps MP3), Premium Account (320 kbps MP3 and 16bit/44.1kHZ FLAC)</td>
-  </tr>
-  <tr>
-    <td>Qobuz</td>
-    <td>Free Account (30 second preview), Premium Account (up to 24bit/192khz FLAC)</td>
-  </tr>
-  <tr>
-    <td>Spotify</td>
-    <td>Not directly available. FluentDL uses automatic matching from other sources</td>
-  </tr>
-</table>
+### Account Requirements
+
+| Service | Download Quality & Authentication |
+| :--- | :--- |
+| **YouTube** | No Auth required (128 kbps OPUS) |
+| **Deezer** | **Free:** 128 kbps MP3 / **Premium:** 320 kbps MP3 or 16-bit FLAC |
+| **Qobuz** | **Free:** 30s preview / **Premium:** Up to 24-bit/192kHz FLAC |
+| **Spotify** | Not directly available (Uses matching from other sources) |
