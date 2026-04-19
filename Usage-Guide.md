@@ -86,7 +86,7 @@ The conversion menu is for matching between different streaming services. For ex
 Example workflow:
 1. Spotify -> Qobuz
 2. Spotify -> YouTube (to clean the remaining failures)
-3. Qobuz -> Local
+3. Qobuz, YouTube -> Local
 
 You may select multiple inputs and only one output. All the input types will be converted to the output source. Example (convert Qobuz/Spotify tracks in Queue to Deezer equivalents):
  
