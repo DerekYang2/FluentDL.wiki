@@ -127,3 +127,33 @@ Once complete, the queue item is replaced by the local file, allowing for spectr
 | **Deezer** | **Free:** 128 kbps MP3 / **Premium:** 320 kbps MP3 or 16-bit FLAC |
 | **Qobuz** | **Free:** 30s preview / **Premium:** Up to 24-bit/192kHz FLAC |
 | **Spotify** | Not directly available (Uses matching from other sources) |
+
+---
+
+# 4. Settings
+
+Before using the application, you should head over to settings to set authentication values and configure your preferences. You can open the page through the navigation menu (bottom-left).
+
+## 4.1 Backup
+If you need to uninstall and reinstall, or install on another machine, you can export your settings as a JSON file and reimport them:
+<img alt="image" src="https://github.com/user-attachments/assets/e44c6829-7a9f-4c4f-8264-439641003bf8" />
+
+### 4.2 Some Additional Notes
+
+The settings themselves contain explanations and are pretty self-explanatory, but here are some potentially helpful notes:
+
+### Authentication Settings
+
+You can click on the `Logged In` to see more information. If not logged in, certain or almost all features will not work. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/f8687830-7a67-43e6-ac9a-37f28101fa89" />
+
+Upon clicking `Save`, the status of `Logged In` or not will update right away (no need to close and reopen app).
+
+<img alt="image" src="https://github.com/user-attachments/assets/c7517a68-8359-4c12-9c67-3a6da2df2ad3" />
+
+You may have to check this area once in a while if you notice something is wrong/broken. 
+- Deezer ARLs expire after a while (few weeks or months)
+- Qobuz does not expire assuming you provide the app id/secret it is bound to
+- Spotify app id/secrets do not expire
+
