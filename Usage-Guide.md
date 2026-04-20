@@ -144,7 +144,7 @@ The settings themselves contain explanations and are pretty self-explanatory, bu
 
 ### Authentication Settings
 
-You can click on the `Logged In` to see more information. If not logged in, certain or almost all features will not work. 
+You can click on the `Logged In` to see more information. If not logged in, certain features may not work. For Deezer, you can still search/match, just not download. For Qobuz and Spotify, basically all features (searching, matching, downloading) won't work.
 
 <img alt="image" src="https://github.com/user-attachments/assets/f8687830-7a67-43e6-ac9a-37f28101fa89" />
 
