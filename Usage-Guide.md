@@ -154,6 +154,6 @@ Upon clicking `Save`, the status of `Logged In` or not will update right away (n
 
 You may have to check this area once in a while if you notice something is wrong/broken. 
 - Deezer ARLs expire after a while (few weeks or months)
-- Qobuz does not expire assuming you provide the app id/secret it is bound to
+- Qobuz does not expire assuming you provide the [app id/secret it is bound to](https://github.com/DerekYang2/FluentDL/wiki/Authentication#qobuz-app-id-and-app-secret)
 - Spotify app id/secrets do not expire
 
