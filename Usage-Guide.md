@@ -211,9 +211,9 @@ Track Subfolder: `Enabled`
 
 Album Subfolder: `Disabled`
 
-Track Subfolder Rule: `{artist}/{album}`
+Track Subfolder Rule: `{artist}/{year} - {album}`
 
-- **Example Result:** `Music Folder/Queen/A Night at the Opera/1. Death on Two Legs.flac`
+- **Example Result:** `Music Folder/Daft Punk/2001 - Discovery/1. One More Time.flac`
 - In this setup, ALL downloads, regardless of album download or single download, will be organized the same way.
 
 #### No Organization
@@ -223,8 +223,8 @@ Album Subfolder: `Enabled`
 
 Album Subfolder Rule: `{artist} - {album}`
 
-- **Single Download Result:** `Downloads/01 - One More Time.flac`
-- **Album Download Result:** `Downloads/Daft Punk - Discovery/01 - One More Time.flac`
+- **Single Download Result:** `Downloads/1. One More Time.flac`
+- **Album Download Result:** `Downloads/Daft Punk - Discovery/1. One More Time.flac`
 - This setup treats FluentDL more like an online web downloader that just directly hands you the downloads you asked for.
 
 
