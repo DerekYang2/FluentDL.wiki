@@ -225,6 +225,6 @@ Album Subfolder Rule: `{artist} - {album}`
 
 - **Single Download Result:** `Downloads/1. One More Time.flac`
 - **Album Download Result:** `Downloads/Daft Punk - Discovery/1. One More Time.flac`
-- This setup treats FluentDL more like an online web downloader that just directly hands you the downloads you asked for.
+- This setup treats FluentDL more like a downloader tool that just directly hands you the downloads you asked for.
 
 
