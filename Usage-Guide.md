@@ -182,3 +182,49 @@ You may have to check this area once in a while if you notice something is wrong
 - Qobuz does not expire assuming you provide the [app id/secret it is bound to](https://github.com/DerekYang2/FluentDL/wiki/Authentication#qobuz-app-id-and-app-secret)
 - Spotify app id/secrets do not expire
 
+## 4.3 Subfolder Settings
+<img width="1322" height="750" alt="image" src="https://github.com/user-attachments/assets/cebbf584-7f8b-4cb6-937c-142554b1eb74" />
+
+There are two settings related to subfolder creation. These place your downloads in additional folders inside the selected download directory.
+
+#### 1. Create Track Subfolder
+* **What it does:** Places **every individual song** into a user-defined folder structure and creates the folders if they don't exist.
+* **Note:** This applies to both single tracks and tracks within an album.
+
+#### 2. Create Album Subfolder
+* **What it does:** Creates one folder for an **entire album**.
+* **The Priority Rule:** This setting **takes precedence** over Track Subfolder rules when you download a full album. It ensures all songs from the same download stay grouped together.
+
+### Wildcards
+
+Wildcards are variables that the app fills in using the song's metadata. In settings, you can hover over the wildcard buttons to understand what they mean.
+
+<img width="857" height="148" alt="image" src="https://github.com/user-attachments/assets/1f0200ed-1cd2-4d6d-b19f-ec0c1425daa4" />
+
+If you leave them blank, FluentDL will use default wildcard settings.
+
+### Example Rules
+Here are some example setups which might give you a clearer understanding of these settings.
+
+#### Per-Track Organization
+Track Subfolder: `Enabled`
+
+Album Subfolder: `Disabled`
+
+Track Subfolder Rule: `{artist}/{album}`
+
+- **Example Result:** `Music Folder/Queen/A Night at the Opera/1. Death on Two Legs.flac`
+- In this setup, ALL downloads, regardless of album download or single download, will be organized the same way.
+
+#### No Organization
+Track Subfolder: `Disabled`
+
+Album Subfolder: `Enabled`
+
+Album Subfolder Rule: `{artist} - {album}`
+
+- **Single Download Result:** `Downloads/01 - One More Time.flac`
+- **Album Download Result:** `Downloads/Daft Punk - Discovery/01 - One More Time.flac`
+- This setup treats FluentDL more like an online web downloader that just directly hands you the downloads you asked for.
+
+
