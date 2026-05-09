@@ -141,6 +141,17 @@ Once complete, the queue item is replaced by the local file, allowing for spectr
 | **Qobuz** | **Free:** 30s preview / **Premium:** Up to 24-bit/192kHz FLAC |
 | **Spotify** | Not directly available (Uses matching from other sources) |
 
+## 3.4 Restore and Backup
+
+You have the option to restore old queue states. This can also be used to import and export your queue state (new device, share with someone, etc.).
+
+<img width="558" height="393" alt="image" src="https://github.com/user-attachments/assets/3695e9dd-f474-4b07-a72b-6d1a825852d1" />
+
+From the dropdown, you can select an automatically created backup. This setting must be enabled and automatic backups are created everytime you clear the queue. FluentDL will only retain up to the last 10 backups (you can reduce the amount in settings).
+
+You may additionally press `Browse`, where you can upload a user-created backup/restore point. This will load it into the dropdown options and select it.
+
+To create a manual backup/restore point, press the `Export` button to save the current queue state.
 ---
 
 # 4. Settings
