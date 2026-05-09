@@ -152,6 +152,7 @@ From the dropdown, you can select an automatically created backup. This setting 
 You may additionally press `Browse`, where you can upload a user-created backup/restore point. This will load it into the dropdown options and select it.
 
 To create a manual backup/restore point, press the `Export` button to save the current queue state.
+
 ---
 
 # 4. Settings
