@@ -9,9 +9,12 @@ There are two ways to install FluentDL.
 You can download directly from the [Microsoft Store](https://apps.microsoft.com/detail/9mx44km97x7x?referrer=appbadge&cid=Github&mode=full) for easier updates.
 
 ## Updating
-You can update FluentDL through the Microsoft Store app in the `Downloads` section. This is located on the left navigation bar.
 
-<img width="83" height="225" alt="image" src="https://github.com/user-attachments/assets/7df878dc-ef1f-4de9-aa4f-258593a42faa" />
+You can update FluentDL through the Microsoft Store app in the `Downloads` section. This is located on the left navigation bar.
+<p float="left">
+  <img src="https://github.com/user-attachments/assets/7df878dc-ef1f-4de9-aa4f-258593a42faa" />
+  <img src="https://github.com/user-attachments/assets/af182f3c-5685-4b22-b17a-4015e9eee55e" width="1000"/>
+</p>
 
 In the FluentDL settings page, you can check your version in the `About` section at the very bottom or the startup loading screen.
 
