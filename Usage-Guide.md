@@ -86,6 +86,19 @@ Press the **Convert** button, select the output location, and adjust settings. S
 
 <img width="987" height="811" alt="Conversion Interface" src="https://github.com/user-attachments/assets/dcbf160d-740d-4ff1-9f18-c14efd491fba" />
 
+## 2.4 Lyrics
+
+Press the **Lyrics** button to open this popup. This downloads lyric files for everything currently loaded in the Local Explorer page.
+
+You may press the eye icon to preview what text was downloaded and the folder icon to open it in File Explorer.
+<img width="731" height="614" alt="image" src="https://github.com/user-attachments/assets/424c9ee5-6b85-46cb-9f00-fa59dd4caba5" />
+
+
+The settings used (unsynced, synced, file extension, etc.) can be configured in Settings page > Download Lyrics.
+<img width="1336" height="320" alt="image" src="https://github.com/user-attachments/assets/230fe369-80c2-499a-87a1-f3b17e3ab132" />
+
+Enable lyric downloading if you want these to be automatically downloaded alongside tracks. Most popular players, such as Foobar or Musicbee have built-in support for `.lrc` files.
+
 ---
 
 # 3. Queue
