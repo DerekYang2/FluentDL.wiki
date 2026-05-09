@@ -183,7 +183,7 @@ You may have to check this area once in a while if you notice something is wrong
 - Spotify app id/secrets do not expire
 
 ## 4.3 Subfolder Settings
-<img width="1322" height="750" alt="image" src="https://github.com/user-attachments/assets/cebbf584-7f8b-4cb6-937c-142554b1eb74" />
+<img alt="image" src="https://github.com/user-attachments/assets/cebbf584-7f8b-4cb6-937c-142554b1eb74" />
 
 There are two settings related to subfolder creation. These place your downloads in additional folders inside the selected download directory.
 
