@@ -1,3 +1,5 @@
+For Version: `3.7.0.0`
+
 # 1. Search
 
 ## 1.1 Search Bar
