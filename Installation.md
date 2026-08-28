@@ -16,6 +16,19 @@ You can update FluentDL through the Microsoft Store app in the `Downloads` secti
   <img src="https://github.com/user-attachments/assets/af182f3c-5685-4b22-b17a-4015e9eee55e" width="1000"/>
 </p>
 
+## 1.1 CLI 
+
+#### Store CLI (Windows 11 built-in)
+
+Installation: `store install fluentdl`
+
+Update: `store update fluentdl`
+
+#### winget (Windows 10)
+Installation: `winget install --id 9MX44KM97X7X --source msstore --accept-package-agreements --accept-source-agreements`
+
+Update: `winget upgrade --id 9MX44KM97X7X --source msstore --accept-package-agreements`
+
 In the FluentDL settings page, you can check your version in the `About` section at the very bottom or the startup loading screen.
 
 # 2. New Sideloading Method
