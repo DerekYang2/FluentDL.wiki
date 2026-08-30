@@ -1,20 +1,28 @@
-For Version: `3.7.0.0`
+For Version: `3.8.0.0`
 
 # 1. Search
 
 ## 1.1 Search Bar
 You may either search regular queries or paste a link to a specific playlist/song.
+Upon the reaching the bottom of the results, more will be automatically loaded. 
 
 ### Regular Queries
 Select the source to search from using the **Source** dropdown menu. This allows you to target specific platforms like Deezer, Qobuz, Spotify, or YouTube.
 
-![Search Interface and Source Dropdown](https://github.com/user-attachments/assets/04bd870c-528c-417b-97c0-b773e5497df2)
-
+![Search Interface and Source Dropdown](https://github.com/user-attachments/assets/7fc96e7d-1dd2-496d-b135-b1fc9870f020)
 
 ### URL Support
 If you cannot find a track with the built-in search, you can use URLs from online web players. All web players have options to copy song links. For example, in the [Qobuz web player](https://play.qobuz.com/), press the **three dots** beside a track and then **Share**.
 
 ![Sharing Links from Web Players](https://github.com/user-attachments/assets/72b51d19-4674-48fa-8479-149290950320)
+
+Generally supported links:
+- Individual track urls
+- Album urls
+- Playlist urls
+- Qobuz only: label url and artist url (both store and web player)
+
+If there are any other urls you would like added, open a Github issue.
 
 ### Universal Input
 Links to albums, playlists, and single tracks can be entered directly in the search bar. The app will automatically parse the link even if the **Source** dropdown does not match the link's origin.
@@ -24,7 +32,7 @@ Links to albums, playlists, and single tracks can be entered directly in the sea
 ## 1.2 Advanced Search
 Search with filters on artists, album, and song title. Not all fields are required; you may choose which filter(s) to apply. 
 
-> **Note:** Search filters are officially supported for **Deezer** and **Spotify**. **Qobuz** and **YouTube** are manually implemented and may have inconsistent results.
+> **Note:** Search filters are officially supported for **Deezer** and **Spotify**. **Qobuz** has some support, while **YouTube** is entirely manually implemented and may have poor results.
 
 <img width="765" height="100" alt="image" src="https://github.com/user-attachments/assets/504502e6-e9ab-43b6-a032-5203b5f7eafd" />
 
@@ -43,7 +51,7 @@ The buttons on the top are self-explanatory. Note that there is a **knob** on th
 * **Functionality:** Album mode causes searches to show full albums instead of single tracks. Selecting an album opens it in the preview sidebar. 
 * **Batch Actions:** Adding an album to the queue automatically adds every track from that album.
 
-<img width="704" height="406" alt="Album Mode Results" src="https://github.com/user-attachments/assets/3455834b-eeb9-4b73-b2d3-80ae732748e4" />
+<img width="1079" height="608" alt="Album Mode Results" src="https://github.com/user-attachments/assets/708dfcd1-bf17-437b-aaa3-bb4af3e21c17" />
 
 ### Features Unique to Albums
 * **Metadata & Tracklists:** Clicking into an album displays its metadata and tracklist in the preview sidebar.
@@ -165,7 +173,32 @@ Before using the application, you should head over to settings to set authentica
 If you need to uninstall and reinstall, or install on another machine, you can export your settings as a JSON file and reimport them:
 <img alt="image" src="https://github.com/user-attachments/assets/e44c6829-7a9f-4c4f-8264-439641003bf8" />
 
-### 4.2 Some Additional Notes
+## 4.2 FFmpeg
+FluentDL comes with an FFmpeg exe that contains aac/opus support. You can bring your own FFmpeg, but if it does not include aac/opus support, YouTube downloads will likely fail. 
+
+ARM users may need to bring their own FFmpeg executable through this setting.
+
+- Press `Browse` to select the directory that *contains* the ffmpeg exe.
+- `Reset to Built-In` will clear the directory and use the default FluentDL exe.
+
+<img width="1133" height="113" alt="image" src="https://github.com/user-attachments/assets/e6e96737-7a91-456e-8d3e-0d526a0b2dc7" />
+
+## 4.3 yt-dlp
+
+The built-in YouTube libraries (YouTube Explode) can take a while to release fixes to downloading. yt-dlp is a larger library that is more actively maintained.
+
+FluentDL does not have a bundled yt-dlp and you must download the `yt-dlp.exe` yourself from the [repo] (https://github.com/yt-dlp/yt-dlp#release-files).
+
+Next, press `Browse` to add the exe path to FluentDL:
+ 
+<img width="1135" height="234" alt="image" src="https://github.com/user-attachments/assets/f4951cd9-e969-4be3-b741-322bd77ab45b" />
+
+From there you have a few options:
+- Enable yt-dlp 
+- Auto-update: will call the `yt-dlp.exe -U` for you automatically on FluentDL startup
+- `Update`: Will run `yt-dlp.exe -U` with the executable you attached. The current exe version is always displayed beside this button.
+
+## 4.4 Some Additional Notes
 
 The settings themselves contain explanations and are pretty self-explanatory, but here are some potentially helpful notes:
 
@@ -184,7 +217,7 @@ You may have to check this area once in a while if you notice something is wrong
 - Qobuz does not expire assuming you provide the [app id/secret it is bound to](https://github.com/DerekYang2/FluentDL/wiki/Authentication#qobuz-app-id-and-app-secret)
 - Spotify app id/secrets do not expire
 
-## 4.3 Subfolder Settings
+## 4.5 Subfolder Settings
 <img alt="image" src="https://github.com/user-attachments/assets/cebbf584-7f8b-4cb6-937c-142554b1eb74" />
 
 There are two settings related to subfolder creation. These place your downloads in additional folders inside the selected download directory.
