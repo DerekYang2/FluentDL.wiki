@@ -20,14 +20,26 @@ You can update FluentDL through the Microsoft Store app in the `Downloads` secti
 
 #### Store CLI (Windows 11 built-in)
 
-Installation: `store install fluentdl`
+Installation: 
+```
+store install fluentdl
+```
 
-Update: `store update fluentdl`
+Update: 
+```
+store update fluentdl
+```
 
 #### winget (Windows 10)
-Installation: `winget install --id 9MX44KM97X7X --source msstore --accept-package-agreements --accept-source-agreements`
+Installation: 
+```
+winget install --id 9MX44KM97X7X --source msstore --accept-package-agreements --accept-source-agreements
+```
 
-Update: `winget upgrade --id 9MX44KM97X7X --source msstore --accept-package-agreements`
+Update: 
+```
+winget upgrade --id 9MX44KM97X7X --source msstore --exact --include-unknown --accept-package-agreements --accept-source-agreements
+```
 
 In the FluentDL settings page, you can check your version in the `About` section at the very bottom or the startup loading screen.
 
