@@ -2,7 +2,7 @@
 
 Your machine should have the ability to develop WinUI 3 applications. The simplest setup method is using the Visual Studio Installer and selecting [Windows application development](https://devblogs.microsoft.com/visualstudio/dive-into-native-windows-development-with-new-winui-workload-and-template-improvements/).
 
-Then, open the Solution file `.\FluentDL\FluentDL.sln` using Visual Studio. You must actually open the solution file, not just the project folder. It should prompt you to install the correct .NET SDK. If not, install the latest .NET 8 SDK.  
+Then, open the Solution file `.\FluentDL\FluentDL.sln` using Visual Studio. You must actually open the solution file, not just the project folder. It should prompt you to install the correct .NET SDK. If not, install the latest .NET 10 SDK.  
 
 An [experimental package](https://github.com/CommunityToolkit/Labs-Windows/issues/426) was installed seperately. If it is not automatically handled by the nuget.config, install the package manually. 
 
