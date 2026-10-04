@@ -38,7 +38,9 @@ Any of these prevents it:
 2. Choose your options. Hover over one to see what it does.
 3. Press **Analyze**, check the results, then press **Write tags**.
 
-A warning icon marks tracks that would clip or couldn't be read. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead.
+A warning icon marks tracks that would clip or couldn't be read. If a file already has a different gain, the row shows it below the new one as **Current**. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead.
+
+The preview panel shows a local file's track gain and album gain, if it has them.
 
 ## Downloads
 
