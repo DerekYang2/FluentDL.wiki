@@ -83,10 +83,6 @@ Building ARM64 packages on an x64 PC doesn't test whether they run. Test them on
 
 Release builds include portable PDB files, which aren't in the ZIP. Keep the PDBs for each released version and architecture before rebuilding. See [Logging and diagnostics](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) for how to use them.
 
-## Older switching scripts
-
-`select.py` and `select.ps1` predate `build_packages.py`. They overwrite `FluentDL.csproj`, `Package.appxmanifest` and `app.manifest` with the Store or sideload templates and save `.bak` backups. The `Restore` mode puts the originals back. Commit your work before running them. `build_packages.py` doesn't need them.
-
 ## Tests
 
 ```powershell
