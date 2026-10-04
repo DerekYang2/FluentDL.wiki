@@ -17,4 +17,4 @@ To run the application, hit the `FluentDL (Package)` play button. To deploy the 
 Cloning the repo may take a while because it is bundled with FFmpeg. The pre-built FFmpeg executable is found at [./FluentDL/Assets/ffmpeg/bin](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL/Assets/ffmpeg/bin/ffmpeg.exe) and contains additional codecs, such as libopus and libvorbis. 
 
 ## Publishing
-TODO
+See [Packaging](https://github.com/DerekYang2/FluentDL/wiki/Packaging) for building Store and sideload release packages.
