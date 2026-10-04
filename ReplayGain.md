@@ -40,7 +40,7 @@ Any of these prevents it:
 
 Write tags only saves files whose values changed. Turn on **Skip tracks that already have ReplayGain tags** to leave those tracks out of the analysis too. With album gain, an album is skipped only if all of its tracks have the tags.
 
-A warning icon marks tracks that would clip or couldn't be read. If a file already has a different gain, the row shows it below the new one as **Current**. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead.
+A warning icon marks tracks that would clip or couldn't be read. If a file already has a different gain, the row shows it below the new one as **Current**. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead. If a track on an album can't be read, the album's other tracks get track gain only, because album gain needs every track.
 
 The preview panel shows a local file's track gain and album gain, if it has them.
 
@@ -53,13 +53,13 @@ These settings are under **Settings > Downloads > ReplayGain**.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Tag Downloads | Off | Writes track gain to each download. |
-| Album Gain for Album Downloads | Off | Also writes album gain to whole albums downloaded from Search. Albums added to the queue get track gain only. |
+| Album Gain for Album Downloads | Off | Also writes album gain to whole albums downloaded from Search, if no track is missing. Albums added to the queue get track gain only. |
 | Gain Adjustment | 0 dB | Also the starting value in the Local Explorer dialog. |
 | Prevent Clipping | Off | Also the starting value in the Local Explorer dialog. |
 
 ## Tags
 
-FluentDL writes `REPLAYGAIN_TRACK_GAIN`, `REPLAYGAIN_TRACK_PEAK`, `REPLAYGAIN_ALBUM_GAIN` and `REPLAYGAIN_ALBUM_PEAK`. FLAC and Opus files get Vorbis comments, MP3 files get ID3v2 tags, and M4A files get iTunes tags. Other loudness tags, such as `R128_*` and `iTunNORM`, stay as they are. Apple Music ignores ReplayGain tags.
+FluentDL writes `REPLAYGAIN_TRACK_GAIN`, `REPLAYGAIN_TRACK_PEAK`, `REPLAYGAIN_ALBUM_GAIN` and `REPLAYGAIN_ALBUM_PEAK`. FLAC and Opus files get Vorbis comments, MP3, WAV and AIFF files get ID3v2 tags, and M4A files get iTunes tags. Some formats, such as WebM, can't store ReplayGain tags, and the dialog reports those tracks as failures. Other loudness tags, such as `R128_*` and `iTunNORM`, stay as they are. Apple Music ignores ReplayGain tags.
 
 ## Troubleshooting
 
