@@ -6,7 +6,7 @@ FluentDL uses ReplayGain 2.0, which measures loudness with ITU-R BS.1770 and tar
 
 ## Track gain and album gain
 
-Track gain brings every track to the same loudness, which suits shuffle and mixed playlists. Album gain gives every track on an album one shared gain, so the album keeps its quiet and loud songs.
+Track gain brings every track to the same loudness, which suits shuffle and mixed playlists. Album gain gives every track on an album one shared gain, which keeps the volume differences within the album.
 
 | Track | Loudness | Track gain | Album gain |
 | --- | --- | --- | --- |
