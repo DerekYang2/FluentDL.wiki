@@ -1,5 +1,7 @@
 For Version: `3.8.0.0`
 
+Sections marked *Next release* describe features that aren't in 3.8.0.0 yet.
+
 # 1. Search
 
 ## 1.1 Search Bar
@@ -85,6 +87,7 @@ This opens a menu to edit different fields and change the cover art.
 Press the **Analyze** button in the Preview toolbar. If the button is hidden, press the **three dots** or resize your window. This opens a popup showing a spectrogram generated through FFmpeg.
 
 * **Zooming:** Hold **Ctrl** and scroll to zoom. Touchpad pinching and standard zoom gestures are supported.
+* **Reset Zoom:** Returns to the full spectrogram.
 * **Quality Verification:** Files can be upsampled, meaning bitrate may be inaccurate. Spectrograms help determine if a file is truly lossless. For more info, see [this guide on interpreting spectrograms](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/).
 
 <img alt="Spectrogram View" src="https://github.com/user-attachments/assets/d698dbc5-144e-4d29-a1f0-bcf442d5bc82" />
@@ -108,6 +111,18 @@ The settings used (unsynced, synced, file extension, etc.) can be configured in 
 <img width="1336" height="320" alt="image" src="https://github.com/user-attachments/assets/230fe369-80c2-499a-87a1-f3b17e3ab132" />
 
 Enable lyric downloading if you want these to be automatically downloaded alongside tracks. Most popular players, such as Foobar or Musicbee have built-in support for `.lrc` files.
+
+## 2.5 ReplayGain
+
+*Next release*
+
+Press the **ReplayGain** button to open this popup. It measures the loudness of every track in the Local Explorer list and writes ReplayGain tags, so players can play them all at the same loudness. It only writes tags and never changes the audio.
+
+Choose your options, press **Analyze** to see each track's loudness and gains, then press **Write tags** to save them. Hover over an option to see what it does. A warning icon marks any track that would clip.
+
+<!-- Screenshot: the ReplayGain dialog after Analyze, with a few results and one warning icon -->
+
+See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) for what each option does and how to set up your player.
 
 ---
 
@@ -162,6 +177,18 @@ From the dropdown, you can select an automatically created backup. This setting 
 You may additionally press `Browse`, where you can upload a user-created backup/restore point. This will load it into the dropdown options and select it.
 
 To create a manual backup/restore point, press the `Export` button to save the current queue state.
+
+## 3.5 Compact layout
+
+*Next release*
+
+Press **List** at the top left of the Queue page to switch to a compact layout that fits more tracks on screen. FluentDL remembers your choice between launches. The standard layout stays the default.
+
+<!-- Screenshot: the Queue page in the compact layout, with a mix of local and online tracks -->
+
+* **Columns:** Each row shows the title, artist, album, year, duration and source. Album, year and source hide as the window gets narrower. Long titles and artist names scroll.
+* **Row button:** Each row has one button. It shows a progress ring while the track converts. For local files, it opens the spectrogram.
+* **Row menu:** Right-click a row, or select it and press **Shift+F10**, for its other actions: copy the track link, download the cover, remove it from the queue, open a local file in File Explorer, and view the command output.
 
 ---
 
@@ -261,5 +288,26 @@ Album Subfolder Rule: `{artist} - {album}`
 - **Single Download Result:** `Downloads/1. One More Time.flac`
 - **Album Download Result:** `Downloads/Daft Punk - Discovery/1. One More Time.flac`
 - This setup treats FluentDL more like a downloader tool that just directly hands you the downloads you asked for.
+
+## 4.6 ReplayGain
+
+*Next release*
+
+**Settings > Downloads > ReplayGain** can write ReplayGain tags to your downloads, so players can play every track at the same loudness. All of these are off or 0 by default:
+
+<!-- Screenshot: Settings > Downloads > ReplayGain, expanded -->
+
+* **Tag Downloads:** Writes track gain to every track after it downloads.
+* **Album Gain for Album Downloads:** Also writes album gain when you download a whole album from Search. Albums added to the queue get track gain only.
+* **Gain Adjustment:** Adds the same number of dB to every gain. Many people use -5 dB.
+* **Prevent Clipping:** Lowers positive gains that would push a track past full scale.
+
+The gain adjustment and clipping settings are also the starting values for the ReplayGain popup in Local Explorer. Changes in the popup apply to that run only. See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) for details on each setting.
+
+## 4.7 Diagnostics
+
+*Next release*
+
+**Settings > Diagnostics > Application logs** has an **Open folder** button for FluentDL's log files, and a **Verbose logging** switch that adds extra detail while you reproduce a problem. Attach a log when you report a bug. See [Logging and diagnostics](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) for what the logs contain and where they're stored.
 
 

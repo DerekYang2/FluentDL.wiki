@@ -46,14 +46,14 @@ winget upgrade --id 9MX44KM97X7X --source msstore --exact --include-unknown --ac
 In the FluentDL settings page, you can check your version in the `About` section at the very bottom or the startup loading screen.
 
 # 2. New Sideloading Method
-To install the app, download the first zip from [Releases](https://github.com/DerekYang2/FluentDL/releases).
+To install the app, download the zip for your PC from [Releases](https://github.com/DerekYang2/FluentDL/releases). Each release has one zip per architecture: `FluentDL_<version>_x64.zip` for most PCs, and `FluentDL_<version>_arm64.zip` for Arm PCs such as Snapdragon laptops. To check yours, open **Settings > System > About** in Windows and look at **System type**.
 
-From version `3.3.0.0` onward, FluentDL can be installed from just double clicking the `install_fluendl.cmd` batch script.
-The cmd batch runs the following command: `Add-AppxPackage -Path PATH_TO_MSIX -AllowUnsigned` with powershell/cmd as administrator. If the cmd fails, alternatively try running this command manually with administrator powershell/cmd.
+From version `3.3.0.0` onward, FluentDL can be installed from just double clicking the `install_fluentdl.cmd` batch script in the zip.
+The script asks for administrator access, runs `Add-AppxPackage -Path PATH_TO_MSIX -AllowUnsigned`, and opens FluentDL. If the script fails, alternatively try running this command manually with administrator powershell/cmd.
 
 # 3. Old Sideloading Method
 
-If you are **updating** FluentDL, simply double click the installer `FluentDL_{VERSION}_x64_MSIX.msix`. You may delete all the zip files after installation.
+If you are **updating** FluentDL, simply double click the `.msix` file in the zip, such as `FluentDL_<version>_x64.msix`. You may delete all the zip files after installation.
 
 <img alt="image" src="https://github.com/user-attachments/assets/d3974ede-4354-4cd6-9e04-800978fa18be" />
 

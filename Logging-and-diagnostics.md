@@ -1,4 +1,4 @@
-This guide applies to builds containing the [important logging changes](https://github.com/DerekYang2/FluentDL/tree/feature/important-logging).
+Logging arrives in the first release after 3.8.0.0. Builds from `master` already include it.
 
 ## Finding logs
 
