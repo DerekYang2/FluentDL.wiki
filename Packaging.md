@@ -5,24 +5,28 @@ FluentDL releases come in two forms:
 
 Both forms include .NET, so users never install it separately.
 
-The packaging script lives in [FluentDL/PackageSelect](https://github.com/DerekYang2/FluentDL/tree/master/FluentDL/PackageSelect). It's a C# file, `BuildPackages.cs`, that `dotnet run` compiles and runs without a project file.
+The packaging script lives in [FluentDL/PackageSelect](https://github.com/DerekYang2/FluentDL/tree/master/FluentDL/PackageSelect). `BuildPackages.cs` is a C# file that `dotnet run` compiles and runs without a project file, and `build_packages.cmd` starts it for you.
 
 ## Requirements
 
 - The .NET 10 SDK or later. It runs the script, and the script builds the packages with `dotnet msbuild`.
 - Visual Studio's Windows application development workload, which you already need to build FluentDL.
 
-## Build every package
+## Build packages
 
-Run this from the `FluentDL` project folder, the one that contains `FluentDL.csproj`:
+Double-click `FluentDL\PackageSelect\build_packages.cmd`, or run it from a terminal without options. It asks for:
 
-```powershell
-dotnet run --file .\PackageSelect\BuildPackages.cs -- --version 3.8.0.0
-```
+1. The channel: All, Store or Sideload.
+2. The architecture: All, x64 or arm64.
+3. The version. It suggests the version in `Package.appxmanifest`.
+4. Whether to copy sideload builds to the Windows Sandbox share, when you build sideload packages.
+5. Whether to replace files from an earlier build, when any exist.
 
-Keep `--file`. Without it, `dotnet run` sees `FluentDL.csproj` in the folder and builds and runs FluentDL instead. Everything after `--` goes to the script. The first run takes about 20 seconds to compile the script, and later runs reuse that build.
+It then shows the matching command and builds once you confirm. The window stays open at the end so you can read the result.
 
-That builds all four packages:
+The first run takes about 20 seconds to compile the script, and later runs reuse that build. Each package takes about a minute. The console only shows errors, and the full build output goes to a log file.
+
+Building all four packages produces:
 
 ```text
 artifacts\3.8.0.0\
@@ -35,15 +39,16 @@ artifacts\3.8.0.0\
 
 Store versions must end in `.0`, because the Store reserves the last number. Each sideload ZIP holds a `FluentDL_<version>_<architecture>` folder with the MSIX, `install_fluentdl.cmd` and `install_fluentdl.ps1`.
 
-The script won't replace files from an earlier run unless you pass `--overwrite`. It only replaces the files it builds and leaves anything else in the folder alone.
-
-To build one package, choose a channel and an architecture:
+To skip the prompts, pass options. From the `FluentDL` project folder:
 
 ```powershell
-dotnet run --file .\PackageSelect\BuildPackages.cs -- --version 3.8.0.0 --channel Sideload --architecture x64
+.\PackageSelect\build_packages.cmd --version 3.8.0.0
+.\PackageSelect\build_packages.cmd --version 3.8.0.0 --channel Sideload --architecture x64
 ```
 
-Run `dotnet run --file .\PackageSelect\BuildPackages.cs -- --help` for every option.
+With options, the launcher doesn't pause at the end. It won't replace files from an earlier run unless you add `--overwrite`, and it leaves other files in the output folder alone. Run `build_packages.cmd --help` for every option.
+
+The launcher runs `dotnet run --file BuildPackages.cs -- <options>`. If you run that command yourself from the `FluentDL` folder, keep `--file`. Without it, `dotnet run` sees `FluentDL.csproj` and builds and runs FluentDL instead.
 
 ## Options
 
