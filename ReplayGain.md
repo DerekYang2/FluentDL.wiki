@@ -40,7 +40,7 @@ Any of these prevents it:
 
 Write tags only saves files whose values changed. Turn on **Skip tracks that already have ReplayGain tags** to leave those tracks out of the analysis too. With album gain, an album is skipped only if all of its tracks have the tags.
 
-A warning icon marks tracks that would clip or couldn't be read. If a file already has a different gain, the row shows it below the new one as **Current**. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead. If a track on an album can't be read, the album's other tracks get track gain only, because album gain needs every track.
+After the analysis, each row has a badge for what **Write tags** will do to that file. **New** (green) means the file has no ReplayGain tags yet, **Update** (yellow) means some of its values change, and **Up to date** (grey) means there's nothing to write. On an **Update** row, the file's current value appears as **Current** under each gain that changes. Hover over a badge to see every value a write adds or changes. A warning icon marks tracks that would clip or couldn't be read. FluentDL groups tracks into albums by their album and album artist tags, and falls back to the folder when those are missing. **Treat all tracks as one album** gives the whole list one album gain instead. If a track on an album can't be read, the album's other tracks get track gain only, because album gain needs every track.
 
 The preview panel shows a local file's track gain and album gain, if it has them.
 
