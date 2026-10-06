@@ -206,6 +206,8 @@ ARM users may need to bring their own FFmpeg executable through this setting.
 - Press `Browse` to select the directory that *contains* the ffmpeg exe.
 - `Reset to Built-In` will clear the directory and use the default FluentDL exe.
 
+To check that FluentDL can run your FFmpeg, open the [log](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) after starting FluentDL or choosing a folder. `FFmpeg ready` shows the version it found, and `FFmpeg unavailable` gives the reason it couldn't run it.
+
 <img width="1133" height="113" alt="image" src="https://github.com/user-attachments/assets/e6e96737-7a91-456e-8d3e-0d526a0b2dc7" />
 
 ## 4.3 yt-dlp

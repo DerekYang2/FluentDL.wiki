@@ -7,6 +7,26 @@ Both forms include .NET, so users never install it separately.
 
 The packaging script lives in [FluentDL/PackageSelect](https://github.com/DerekYang2/FluentDL/tree/master/FluentDL/PackageSelect). `BuildPackages.cs` is a C# file that `dotnet run` compiles and runs without a project file, and `build_packages.cmd` starts it for you.
 
+## Release with GitHub Actions
+
+The [Release workflow](https://github.com/DerekYang2/FluentDL/actions/workflows/release.yml) runs the same script on GitHub.
+
+1. Set the new version in `FluentDL/Package.appxmanifest` and `FluentDL/app.manifest`, and commit it to `master`.
+2. Tag that commit with the version and push the tag. You can also start the workflow from the Actions tab with **Run workflow**.
+
+   ```powershell
+   git tag 3.9.0.0
+   git push origin 3.9.0.0
+   ```
+
+3. The workflow stops if the version doesn't match both manifests. Otherwise it builds the packages, installs and starts each sideload package on an x64 and an Arm64 runner, and creates a draft release with the two ZIPs.
+4. For versions ending in `.0`, download `FluentDL_<version>_x64.msix` and `FluentDL_<version>_arm64.msix` from **Artifacts** at the bottom of the run's page, and upload them in Partner Center.
+5. Edit the draft's notes under **Releases** and publish it. Nothing is public until then.
+
+If a run fails, fix the problem on `master`, then move the tag to the fixed commit with `git push origin :refs/tags/3.9.0.0`, `git tag -f 3.9.0.0` and `git push origin 3.9.0.0`.
+
+Every pull request and push to `master` also builds test ZIPs, which stay under **Artifacts** on the CI run's page for 14 days. The rest of this page covers building packages on your PC.
+
 ## Requirements
 
 - The .NET 10 SDK or later. It runs the script, and the script builds the packages with `dotnet msbuild`.
