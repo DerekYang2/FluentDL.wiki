@@ -128,12 +128,16 @@ Sign in for downloads, private playlists and playlist upload:
 
 FluentDL remembers the sign-in. Press the button again to sign out.
 
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-tidal-signin.png" alt="Sign in for TIDAL downloads dialog" width="474" />
+
 | Account | Download quality |
 | --- | --- |
 | Free | Can't download |
 | Subscription or trial | Up to 24-bit/192 kHz FLAC |
 
 Choose the quality under Settings > Downloads > **Download Quality** > **TIDAL**: AAC 96 kbps, AAC 320 kbps, FLAC 16-bit/44.1 kHz, or the highest FLAC available.
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-quality.png" alt="Settings > Downloads > Download Quality" width="774" />
 
 ## Optional settings
 

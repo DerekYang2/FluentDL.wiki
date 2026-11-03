@@ -41,6 +41,8 @@ The package includes everything FluentDL needs, including .NET and the Windows A
 
 Open **Settings > About > App updates** and press **Check for updates**.
 
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-app-updates.png" alt="Settings > About with App updates" width="785" />
+
 - Store installs update from the Microsoft Store.
 - Sideloaded installs update from GitHub Releases. Installing needs administrator permission.
 

@@ -30,7 +30,7 @@ Any of these prevents it:
 
 ## Local
 
-<!-- Screenshot: the ReplayGain dialog after Analyze, with a few results and one warning icon -->
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/replaygain-dialog.png" alt="ReplayGain dialog after Analyze" width="607" />
 
 1. Add tracks and press **ReplayGain**. The dialog works on every track in the list.
 2. Choose your options. Hover over one to see what it does.
@@ -44,7 +44,7 @@ The preview panel shows a local file's track gain and album gain, if it has them
 
 ## Downloads
 
-<!-- Screenshot: Settings > Downloads > ReplayGain, expanded -->
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-replaygain.png" alt="Settings > Downloads > ReplayGain" width="774" />
 
 These settings are under **Settings > Downloads > ReplayGain**.
 

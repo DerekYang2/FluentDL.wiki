@@ -1,10 +1,52 @@
 For version `4.0.0.0`.
 
-**Contents**
-- [1. Search](#1-search)
-- [2. Local](#2-local)
-- [3. Queue](#3-queue)
-- [4. Settings](#4-settings)
+## Table of contents
+
+<table>
+<tr>
+<td valign="top">
+
+**[1. Search](#1-search)**
+- [1.1 Search bar](#11-search-bar)
+- [1.2 Advanced search](#12-advanced-search)
+- [1.3 Preview sidebar](#13-preview-sidebar)
+- [1.4 Albums](#14-albums)
+
+**[2. Local](#2-local)**
+- [2.1 Edit metadata](#21-edit-metadata)
+- [2.2 Spectrogram](#22-spectrogram)
+- [2.3 Convert audio formats](#23-convert-audio-formats)
+- [2.4 Lyrics](#24-lyrics)
+- [2.5 ReplayGain](#25-replaygain)
+
+</td>
+<td valign="top">
+
+**[3. Queue](#3-queue)**
+- [3.1 Convert](#31-convert)
+- [3.2 Results](#32-results)
+- [3.3 Albums in the Queue](#33-albums-in-the-queue)
+- [3.4 Download](#34-download)
+- [3.5 Upload a playlist](#35-upload-a-playlist)
+- [3.6 Restore and backup](#36-restore-and-backup)
+- [3.7 Compact layout](#37-compact-layout)
+
+</td>
+<td valign="top">
+
+**[4. Settings](#4-settings)**
+- [4.1 Service Access](#41-service-access)
+- [4.2 Updates](#42-updates)
+- [4.3 Backup settings](#43-backup-settings)
+- [4.4 FFmpeg](#44-ffmpeg)
+- [4.5 yt-dlp](#45-yt-dlp)
+- [4.6 Subfolders](#46-subfolders)
+- [4.7 ReplayGain](#47-replaygain)
+- [4.8 Diagnostics](#48-diagnostics)
+
+</td>
+</tr>
+</table>
 
 # 1. Search
 
@@ -16,7 +58,7 @@ Type a query, or paste a link to a track, album or playlist. More results load a
 
 Pick the service to search in the **Source** dropdown: Deezer, Qobuz, Spotify, TIDAL or YouTube.
 
-![Search Interface and Source Dropdown](https://github.com/user-attachments/assets/7fc96e7d-1dd2-496d-b135-b1fc9870f020)
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/search-source.png" alt="Source dropdown with Album mode" width="375" />
 
 ### Links
 
@@ -63,13 +105,12 @@ Drag the handle on the sidebar's edge to resize it. The preview volume is shared
 
 Turn on **Album mode** in the **Source** dropdown to get albums instead of tracks.
 
-<img width="1079" height="608" alt="Album Mode Results" src="https://github.com/user-attachments/assets/708dfcd1-bf17-437b-aaa3-bb4af3e21c17" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/search-album.png" alt="Album search results with an album open in the sidebar" />
 
 - Select an album to see its metadata and track list in the sidebar. Select a track in the list to play it.
 - **Add to Queue** adds the album as one row. See [Albums in the Queue](#33-albums-in-the-queue).
 - To save the album's cover as `cover.jpg`, turn on **Download Cover Art Image** under Settings > Downloads. FluentDL puts it in the album's subfolder.
 
-<img width="475" height="593" alt="Album Preview Details" src="https://github.com/user-attachments/assets/196af793-b8c1-42e5-9aec-ab52ad132748" />
 
 ---
 
@@ -78,6 +119,8 @@ Turn on **Album mode** in the **Source** dropdown to get albums instead of track
 Local works with audio files on your PC. Press **Add folder** to scan a folder and its subfolders, or **Add files** to pick files. **Add to queue** sends the loaded files to the Queue.
 
 Press **List** for a compact layout. FluentDL remembers your choice.
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/local.png" alt="Local with a track open in the sidebar" />
 
 ## 2.1 Edit metadata
 
@@ -100,7 +143,7 @@ Press **Analyze** in the sidebar toolbar. If you can't see it, press the **three
 
 The spectrogram uses [spek-z](https://github.com/DerekYang2/spek-z) and draws while it analyzes. It shows whether a file is really lossless. A FLAC made from an MP3, for example, has no content above the MP3's cutoff. For more, see [this guide on reading spectrograms](https://erikstechcorner.com/2020/09/how-to-check-if-your-flac-files-are-really-lossless/).
 
-<img alt="Spectrogram View" src="https://github.com/user-attachments/assets/d698dbc5-144e-4d29-a1f0-bcf442d5bc82" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/spectrogram.png" alt="Spectrogram of a FLAC file with the spectrum profile turned on" />
 
 | Action | How |
 | --- | --- |
@@ -118,6 +161,10 @@ Two options help with checking quality:
 - **Spectrum profile** draws the average level at each frequency, for the whole track or the selected passage.
 - **Cutoff marker** marks the frequency where the audio stops. **Reference lines** can add the cutoffs of common MP3 encoder settings for comparison.
 
+The same song converted to 128 kbps AAC. The cutoff marker finds the drop at about 15.8 kHz, where the FLAC above has content up to 22 kHz:
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/spectrogram-cutoff.png" alt="Spectrogram of a 128 kbps AAC file with the cutoff marker at 15.8 kHz" />
+
 ## 2.3 Convert audio formats
 
 Press **Convert**, choose an output folder and format, then press **Convert**. FluentDL writes new files and keeps the originals.
@@ -127,7 +174,7 @@ Press **Convert**, choose an output folder and format, then press **Convert**. F
 | FLAC, ALAC | Lossless |
 | MP3, AAC, Vorbis, Opus | A fixed bitrate, or VBR where the format supports it. AAC goes up to 320 kbps. |
 
-<img width="987" height="811" alt="Conversion Interface" src="https://github.com/user-attachments/assets/dcbf160d-740d-4ff1-9f18-c14efd491fba" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/local-convert.png" alt="Convert Audio Format dialog after converting six tracks to AAC" width="486" />
 
 > [!NOTE]
 > Tracker modules (`.xm`, `.it`, `.mod`, `.s3m`) and game music formats (`.spc`, `.vgm` and similar) can't be converted.
@@ -144,7 +191,11 @@ Choose synced or unsynced lyrics and the file extension under Settings > Downloa
 
 ## 2.5 ReplayGain
 
-Press **ReplayGain** to measure every file in Local and write ReplayGain tags, so players play them at the same loudness. Press **Analyze**, check the results, then press **Write tags**. See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) for details.
+Press **ReplayGain** to measure every file in Local and write ReplayGain tags, so players play them at the same loudness. Press **Analyze**, check the results, then press **Write tags**.
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/replaygain-dialog.png" alt="ReplayGain dialog after Analyze" width="607" />
+
+See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) for details.
 
 ---
 
@@ -167,7 +218,7 @@ Long downloads and conversions show an estimate of the time remaining.
 
 **Convert** finds each row's track on another service, for example a Spotify playlist on Qobuz.
 
-<img width="345" height="412" alt="Convert dialog" src="https://github.com/user-attachments/assets/a8793223-19d3-41ca-8236-9b10ebea2c40" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-convert.png" alt="Convert Sources dialog converting Deezer to TIDAL" width="254" />
 
 An example workflow:
 
@@ -191,15 +242,24 @@ After converting, the Conversion Summary sorts the results into tabs. Each row's
 | Yellow | Likely match, found through Spotify or by metadata. Check these. |
 | Red | No match found |
 
-<img width="507" height="108" alt="Status Tabs" src="https://github.com/user-attachments/assets/5b93d79c-2e5a-4bd8-9528-a77909b43cb7" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-summary.png" alt="Conversion Summary with two exact matches" width="411" />
 
 ## 3.3 Albums in the Queue
 
 An album from Search is one row in the Queue.
 
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-album.png" alt="Queue with a track and an album row" width="780" />
+
 - Press the expand button on the row, or choose **Expand album into tracks** from its menu, to replace it with its tracks in album order.
 - Downloading an album also replaces it with its tracks. Tracks that fail stay in the Queue so you can retry them.
 - Converting an album finds the same album on the target service, by UPC where possible.
+
+<table>
+<tr>
+<td valign="top"><img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-expand-confirm.png" alt="Expand album into tracks confirmation" width="402" /></td>
+<td valign="top"><img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-expanded.png" alt="Queue after expanding the album into 13 tracks" width="390" /></td>
+</tr>
+</table>
 
 ## 3.4 Download
 
@@ -218,6 +278,8 @@ The quality you get depends on the service, your account and Settings > Download
 ## 3.5 Upload a playlist
 
 Press **Upload** to save the queue's tracks as a playlist on Deezer, Qobuz, Spotify or TIDAL.
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-upload.png" alt="Upload playlist dialog for TIDAL" width="369" />
 
 1. Choose the service. Only the queue's tracks from that service are uploaded, so convert the queue to it first.
 2. Choose **Create a new playlist** and enter a name, a description and a visibility, or choose one of your playlists to add to.
@@ -255,13 +317,26 @@ Open **Settings** from the bottom of the navigation menu. Most settings explain 
 | General | Playback, notifications, conversion threads, queue backups, FFmpeg and yt-dlp |
 | Downloads | Folder, file naming, subfolders, quality, lyrics and ReplayGain |
 | Authentication | Service Access and each service's sign-in |
-| Personalization | Theme, shortcut buttons, and importing or exporting settings |
+| Personalization | Theme and shortcut buttons |
+| Import and Export | Saving and loading your settings, and resetting them |
 | Diagnostics | Logs |
 | About | Version and updates |
 
 ## 4.1 Service Access
 
-Settings > Authentication > **Service Access** shows what works with the accounts you've added: search, playlist links, downloads and playlist upload, for each service. Hover over a cell for details. To sign in, see [Authentication](https://github.com/DerekYang2/FluentDL/wiki/Authentication).
+Settings > Authentication > **Service Access** shows what works with the accounts you've added: search, playlist links, downloads and playlist upload, for each service. To sign in, see [Authentication](https://github.com/DerekYang2/FluentDL/wiki/Authentication).
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-service-access.png" alt="Service Access table with a tooltip on a Limited cell" width="720" />
+
+| Label | Meaning |
+| --- | --- |
+| **Ready** (green) | Works with your current setup. |
+| **Limited** (yellow) | Partly works. For example, without a sign-in, playlist links load public playlists only. |
+| **Unavailable** (red) | Needs a sign-in or a subscription you haven't added. |
+| **Not checked** | FluentDL couldn't check yet, for example a saved TIDAL account whose subscription couldn't be verified. |
+| **—** | Doesn't apply. For example, Spotify has no direct downloads. |
+
+Hover over any cell to see why it has that label and what to do about it. In the screenshot above, the tooltip explains that Deezer playlist links are limited to public playlists until you sign in with your ARL.
 
 Check here when something stops working. Sign-ins can expire:
 
@@ -278,9 +353,11 @@ Settings > About > **App updates** checks for, downloads and installs new versio
 
 FluentDL waits for downloads, conversions, playlist uploads and file writes to finish before it installs. **Update Notifications** tells you when a new version is out.
 
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-app-updates.png" alt="Settings > About with App updates" width="785" />
+
 ## 4.3 Backup settings
 
-To move FluentDL to another PC, or reinstall it, use Settings > Personalization > **Import or Export Settings** to save your settings as a JSON file and load them again.
+To move FluentDL to another PC, or reinstall it, use Settings > Import and Export > **Import or Export Settings** to save your settings as a JSON file and load them again.
 
 <img alt="Settings backup" src="https://github.com/user-attachments/assets/e44c6829-7a9f-4c4f-8264-439641003bf8" />
 
@@ -346,7 +423,10 @@ Results: a single track goes to `Downloads/1. One More Time.flac`, and an album 
 
 ## 4.7 ReplayGain
 
-Settings > Downloads > **ReplayGain** can tag downloads with ReplayGain. It's off by default. Its gain adjustment and clipping settings are also the starting values in Local's ReplayGain dialog. See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain).
+Settings > Downloads > **ReplayGain** can tag downloads with ReplayGain. It's off by default. Its gain adjustment and clipping settings are also the starting values in Local's ReplayGain dialog.
+
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-replaygain.png" alt="Settings > Downloads > ReplayGain" width="774" />
+ See [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain).
 
 ## 4.8 Diagnostics
 
