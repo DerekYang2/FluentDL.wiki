@@ -83,9 +83,9 @@ Your own Spotify developer app adds:
 3. For **Redirect URI**, enter the address shown in Settings > Authentication > **Spotify**: `http://127.0.0.1:5543/callback`.
 4. Under **Which API/SDKs are you planning to use**, select **Web API**.
 
-<img width="1002" height="204" alt="Redirect URI" src="https://github.com/user-attachments/assets/4e0e9f62-499b-4932-8891-9b137c1c86d4" />
+<img width="1002" alt="Redirect URI" src="https://github.com/user-attachments/assets/4e0e9f62-499b-4932-8891-9b137c1c86d4" />
 
-<img width="722" height="208" alt="Web API option" src="https://github.com/user-attachments/assets/e1223ef8-1911-4acf-a009-d85dcf3a5a06" />
+<img width="722" alt="Web API option" src="https://github.com/user-attachments/assets/e1223ef8-1911-4acf-a009-d85dcf3a5a06" />
 
 ## 2. Copy the client ID and secret
 

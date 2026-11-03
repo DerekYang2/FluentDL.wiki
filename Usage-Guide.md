@@ -75,7 +75,7 @@ If search can't find a track, paste its link from the service's web player or ap
 
 FluentDL recognizes the link's service by itself, so the **Source** dropdown doesn't need to match. Tracks from playlist links appear as each page loads. If a page fails, FluentDL keeps the tracks it already loaded and says the results are incomplete.
 
-![Universal Link Results](https://github.com/user-attachments/assets/53e2ee89-f3e8-4222-9651-c7905ffcc225)
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/search-link.png" alt="A Deezer album link loaded while Source is set to Spotify" width="759" />
 
 To request another link type, open a [GitHub issue](https://github.com/DerekYang2/FluentDL/issues).
 
@@ -86,11 +86,11 @@ Search by artist, album and title. Fill in any combination of the fields.
 > [!NOTE]
 > How well the filters work depends on the service. Deezer and Spotify give the best results, and YouTube the weakest.
 
-<img width="765" height="100" alt="Advanced search fields" src="https://github.com/user-attachments/assets/504502e6-e9ab-43b6-a032-5203b5f7eafd" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/search-advanced.png" alt="Advanced Search dialog" width="399" />
 
 ## 1.3 Preview sidebar
 
-<img align="right" src="https://github.com/user-attachments/assets/0691355b-7051-4bc9-b4a4-78bded07c801">
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/search-preview.png" alt="Preview sidebar with a track open" width="270" align="right" />
 
 Select a result to open it in the sidebar, where you can listen to it, see its metadata and available quality, and use its toolbar:
 
@@ -126,7 +126,7 @@ Press **List** for a compact layout. FluentDL remembers your choice.
 
 Select a file, then press **Edit** in the sidebar toolbar.
 
-<img width="393" height="62" alt="Edit Metadata Button" src="https://github.com/user-attachments/assets/c17f2df4-b455-47a7-b956-533fa558be90" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/local-edit-button.png" alt="Sidebar toolbar with the Edit button" width="382" />
 
 - Press **Add cover art** to choose an image file.
 - Separate multiple artists or genres with a semicolon (`;`).
@@ -135,7 +135,7 @@ Select a file, then press **Edit** in the sidebar toolbar.
 > [!TIP]
 > Close the file in other players first. A player that has the file open can stop FluentDL from saving.
 
-<img width="695" height="510" alt="Metadata Editing Menu" src="https://github.com/user-attachments/assets/e4741391-318b-4f70-b146-6743a2ce352e" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/local-edit.png" alt="Edit Metadata dialog" width="525" />
 
 ## 2.2 Spectrogram
 
@@ -183,11 +183,11 @@ Press **Convert**, choose an output folder and format, then press **Convert**. F
 
 Press **Lyrics** to download lyrics for every file in Local. Press the eye icon to preview a result, or the folder icon to open it in File Explorer.
 
-<img width="731" height="614" alt="Lyrics dialog" src="https://github.com/user-attachments/assets/424c9ee5-6b85-46cb-9f00-fa59dd4caba5" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/local-lyrics.png" alt="Download Lyrics dialog with results" width="531" />
 
 Choose synced or unsynced lyrics and the file extension under Settings > Downloads > **Download Lyrics**. Turn on **Enable Lyrics Download** to get lyrics with every download. Players such as foobar2000 and MusicBee read `.lrc` files.
 
-<img width="1336" height="320" alt="Lyrics settings" src="https://github.com/user-attachments/assets/230fe369-80c2-499a-87a1-f3b17e3ab132" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-lyrics.png" alt="Settings > Downloads > Download Lyrics" width="774" />
 
 ## 2.5 ReplayGain
 
@@ -292,7 +292,7 @@ You need to sign in to the service first. See [Authentication](https://github.co
 
 Press **Restore** to load an earlier queue, or to move a queue to another PC.
 
-<img width="558" height="393" alt="Restore dialog" src="https://github.com/user-attachments/assets/3695e9dd-f474-4b07-a72b-6d1a825852d1" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/queue-restore.png" alt="Restore queue dialog" width="402" />
 
 - **Automatic backups:** when they're turned on in Settings, FluentDL saves a backup each time you clear the queue. It keeps the last 10, or fewer if you set a lower number. Pick one from the dropdown.
 - **Export** saves the current queue to a file.
@@ -359,7 +359,7 @@ FluentDL waits for downloads, conversions, playlist uploads and file writes to f
 
 To move FluentDL to another PC, or reinstall it, use Settings > Import and Export > **Import or Export Settings** to save your settings as a JSON file and load them again.
 
-<img alt="Settings backup" src="https://github.com/user-attachments/assets/e44c6829-7a9f-4c4f-8264-439641003bf8" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-import.png" alt="Settings > Import and Export" width="774" />
 
 ## 4.4 FFmpeg
 
@@ -370,7 +370,7 @@ FluentDL includes an audio-only FFmpeg for x64 and ARM64, with AAC (FDK), MP3, O
 
 To check that FluentDL can run your FFmpeg, open the [log](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) after starting FluentDL or choosing a folder. `FFmpeg ready` shows the version it found, and `FFmpeg unavailable` gives the reason.
 
-<img width="1133" height="113" alt="FFmpeg setting" src="https://github.com/user-attachments/assets/e6e96737-7a91-456e-8d3e-0d526a0b2dc7" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-ffmpeg.png" alt="Settings > General > FFmpeg Directory" width="774" />
 
 ## 4.5 yt-dlp
 
@@ -380,15 +380,15 @@ FluentDL's built-in YouTube library, YoutubeExplode, can take a while to fix dow
 2. Press **Browse** and choose it.
 3. Turn on yt-dlp.
 
-<img width="1135" height="234" alt="yt-dlp setting" src="https://github.com/user-attachments/assets/f4951cd9-e969-4be3-b741-322bd77ab45b" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-ytdlp.png" alt="Settings > General > yt-dlp" width="774" />
 
 **Auto-update** runs `yt-dlp.exe -U` when FluentDL starts. **Update** runs it now. The installed version shows beside the button.
 
 ## 4.6 Subfolders
 
-<img alt="Subfolder settings" src="https://github.com/user-attachments/assets/cebbf584-7f8b-4cb6-937c-142554b1eb74" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-directory.png" alt="Settings > Downloads > Download Directory with the subfolder switches" width="774" />
 
-Two settings put downloads into folders inside your download folder:
+Two switches under Settings > Downloads > **Download Directory** put downloads into folders inside your download folder. Their rules are under **Download Naming Options**.
 
 | Setting | What it does |
 | --- | --- |
@@ -399,7 +399,7 @@ Two settings put downloads into folders inside your download folder:
 
 Rules use wildcards that FluentDL fills in from each track's metadata. Hover over a wildcard button in Settings to see what it means. An empty rule uses the default.
 
-<img width="857" height="148" alt="Wildcard buttons" src="https://github.com/user-attachments/assets/1f0200ed-1cd2-4d6d-b19f-ec0c1425daa4" />
+<img src="https://raw.githubusercontent.com/wiki/DerekYang2/FluentDL/images/settings-naming.png" alt="Settings > Downloads > Download Naming Options with wildcard buttons" width="774" />
 
 ### Examples
 
