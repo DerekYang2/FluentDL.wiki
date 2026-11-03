@@ -1,7 +1,5 @@
 ReplayGain tags let players play every track at the same loudness. FluentDL measures each track and writes the tags. It doesn't change the audio.
 
-> ReplayGain arrives in the first release after 3.8.0.0.
-
 FluentDL uses ReplayGain 2.0, which measures loudness with ITU-R BS.1770 and targets -18 LUFS. rsgain and foobar2000 use the same method.
 
 ## Track gain and album gain
@@ -30,7 +28,7 @@ Any of these prevents it:
 - Turn on **Prevent Clipping**. It lowers a positive gain until the peak reaches 0 dBFS, so that track plays quieter than the rest.
 - Use a negative gain adjustment.
 
-## Local Explorer
+## Local
 
 <!-- Screenshot: the ReplayGain dialog after Analyze, with a few results and one warning icon -->
 
@@ -54,8 +52,8 @@ These settings are under **Settings > Downloads > ReplayGain**.
 | --- | --- | --- |
 | Tag Downloads | Off | Writes track gain to each download. |
 | Album Gain for Album Downloads | Off | Also writes album gain to whole albums downloaded from Search, if no track is missing. Albums added to the queue get track gain only. |
-| Gain Adjustment | 0 dB | Also the starting value in the Local Explorer dialog. |
-| Prevent Clipping | Off | Also the starting value in the Local Explorer dialog. |
+| Gain Adjustment | 0 dB | Also the starting value in Local's ReplayGain dialog. |
+| Prevent Clipping | Off | Also the starting value in Local's ReplayGain dialog. |
 
 ## Tags
 

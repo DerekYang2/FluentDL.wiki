@@ -1,5 +1,3 @@
-> Logging arrives in the first release after 3.8.0.0. Builds from `master` already include it.
-
 ## Finding logs
 
 Open **Settings > Diagnostics > Application logs** and press **Open folder**. Each day's log is named `fluentdl-YYYYMMDD.log`.

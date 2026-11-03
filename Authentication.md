@@ -1,74 +1,144 @@
-# Retrieving Tokens
-The images below are for Edge, but other browsers, especially Chromium-based should be very similar. 
+Search, matching and every Local tool work without an account. Sign in to a service in **Settings > Authentication** when you need the features below.
 
-## Deezer
-In order to obtain your Deezer ARL, log into [https://www.deezer.com/](https://www.deezer.com/). Then open Developer Tools, and head to the `Application` tab. In the sidebar, open the dropdown list for `Cookies` and there should be an subitem `https://www.deezer.com/`. Click on the subitem and to find the the `arl` value, which should be 192 characters long. Note that you should open the _dropdown_ for the `Cookies` section, not click on it.
+| Service | What signing in adds | How to sign in |
+| --- | --- | --- |
+| [Deezer](#deezer) | Downloads, private playlists, playlist upload | Paste your ARL cookie |
+| [Qobuz](#qobuz) | Downloads, private playlists, playlist upload | Paste your user ID and token |
+| [Spotify](#spotify) | More reliable matching, private playlists, playlist upload | Your own developer app |
+| [TIDAL](#tidal) | Downloads, private playlists, playlist upload | Sign in with your TIDAL account |
+| YouTube | Nothing. YouTube needs no account. | |
 
-![image](https://github.com/user-attachments/assets/4eaa787a-3275-42be-8b8e-57979f57280b)
+After you sign in, **Settings > Authentication > Service Access** shows what works with your accounts. Hover over a cell for details.
 
-## Qobuz
-If you can log in with an email (not username) and password, use that directly. Qobuz id and tokens are an alternative method of authentication.
+FluentDL stores your sign-ins only on your PC. Streaming services sometimes change their web players, which can sign you out. If something stops working, check Service Access and the [Issues](https://github.com/DerekYang2/FluentDL/issues) page.
 
-To obtain a Qobuz id and token, log into [https://play.qobuz.com/](https://play.qobuz.com/) and open Developer Tools. Head over the `Application` tab, open the dropdown list for `Local Storage` and click on the subitem `https://play.qobuz.com`. You should then click on the `localuser` JSON object in the viewing window, where you can find the fields `id` (7 digits) and `token` (86 characters). 
+**Contents**
+- [Deezer](#deezer)
+- [Qobuz](#qobuz)
+- [Spotify](#spotify)
+- [TIDAL](#tidal)
 
-![image](https://github.com/user-attachments/assets/f308b812-2e47-4888-96a9-459eb9cd6c90)
+> [!NOTE]
+> The screenshots use Microsoft Edge. Other browsers, especially Chromium-based ones, look much the same.
 
-### Qobuz App Id and App Secret
-Every id and token (your user account) is tied to an app id and secret (qobuz web player values).
+# Deezer
 
-However, the web player changes app id/secret every once in a while. This changes the id/token for all users. Before this release, you would need to go back into the browser to get your new id/token values.
+Deezer uses the `arl` cookie from its website.
 
-To get around this, you can now save an app id/secret alongside your id/token. Now, even if the app id/secret changes, your old id/token remains working with the old app id/secret that you saved.
+1. Sign in at [deezer.com](https://www.deezer.com/).
+2. Open the developer tools (F12) and go to the **Application** tab.
+3. In the sidebar, expand **Cookies**, then select `https://www.deezer.com`. Expand the dropdown rather than clicking the **Cookies** label.
+4. Copy the value of `arl`. It's 192 characters long.
+5. Paste it into Settings > Authentication > **Deezer** and press **Save**.
 
-**TLDR:** If you don't want to manually get id/token values every once in a while, press `Capture Current App ID/Secret` on the same day you get your id/token from the browser. Remember to hit Save.
+![Deezer ARL in the developer tools](https://github.com/user-attachments/assets/4eaa787a-3275-42be-8b8e-57979f57280b)
 
-## Spotify
-FluentDL will automatically grab an access token from your local cookies. However, if you are not logged into the web player or there are auth issues, you may resort to developer API tokens. 
+| Account | Download quality |
+| --- | --- |
+| Free | 128 kbps MP3 |
+| Premium | 320 kbps MP3 and 16-bit/44.1 kHz FLAC |
 
-This method is guaranteed to work and is more reliable. 
+ARLs expire after a few weeks or months. When downloads stop working, copy a new one.
 
-Unfortunately, as of Feb 2026, these tokens (client ID and client secret) are only usable when you have an active Spotify Premium subscription.
+# Qobuz
 
-### Step 1. Create an app
-An app provides the `Client ID` and `Client Secret` needed to request an access token.
+Qobuz uses your user ID and token from its web player:
 
-To create an app, go to [your Dashboard](https://developer.spotify.com/dashboard), click on the `Create an app` button and enter the following information:
+1. Sign in at [play.qobuz.com](https://play.qobuz.com/).
+2. Open the developer tools (F12) and go to the **Application** tab.
+3. In the sidebar, expand **Local Storage**, then select `https://play.qobuz.com`.
+4. Select the `localuser` entry. Copy its `id` (7 digits) and `token` (86 characters).
+5. Paste them into Settings > Authentication > **Qobuz** under **ID** and **Token**, and press **Save**.
 
-- App Name: enter any value you wish
-- App Description: enter any value you wish
-- Redirect URI: Enter the value found in FluentDL settings tab under Spotify: `http://127.0.0.1:5543/callback`
-  - <img width="1002" height="204" alt="image" src="https://github.com/user-attachments/assets/4e0e9f62-499b-4932-8891-9b137c1c86d4" />
-- Which API/SDKs are you planning to use: select Web API
-  - <img width="722" height="208" alt="image" src="https://github.com/user-attachments/assets/e1223ef8-1911-4acf-a009-d85dcf3a5a06" />
+![Qobuz ID and token in the developer tools](https://github.com/user-attachments/assets/f308b812-2e47-4888-96a9-459eb9cd6c90)
 
-### Step 2. Copy access token
-In order to request the access token you need to get your Client_ID and Client Secret:
+| Account | Download quality |
+| --- | --- |
+| Free | 30-second samples only |
+| Subscription | Up to 24-bit/192 kHz FLAC |
 
-- Go to the [Dashboard](https://developer.spotify.com/dashboard)
-- Click on the name of the app you have just created
-- Click on the `Settings` button (upper right)
-![image](https://github.com/user-attachments/assets/033a7805-5a95-4e4a-8f0d-e2f9e78c193f)
+## Qobuz app ID and secret
 
-The Client ID can be found here. The Client Secret can be found behind the `View client secret` link.
-![image](https://github.com/user-attachments/assets/e0aa3c32-ee91-499c-9ef4-b15c3b5227c6)
+Every ID and token belongs to an app ID and secret, the values of the Qobuz web player at the time you signed in. When Qobuz changes the web player's app ID, tokens tied to the old one stop working unless FluentDL still has that old app ID.
 
-Then, you may enter these two values into FluentDL. 
+> [!TIP]
+> On the same day you copy your ID and token, press **Capture Current App ID/Secret**, then **Save**. Your token keeps working after Qobuz changes its app ID, so you don't need to copy a new one.
 
-For more details on obtaining these tokens, visit the [official documentation](https://developer.spotify.com/documentation/web-api/tutorials/getting-started). 
+# Spotify
 
-### About Playlists
-There are two ways FluentDL can access spotify:
-1. Official API
-2. Web player workaround
+Search, links and matching work without any setup. FluentDL uses Spotify's web player for them.
 
-The second method does not require any setup and works out of the box. However, these are the downsides:
-- Has a higher chance of breaking when the web player changes.
-- ISRCs are not available and are looked up with third-party sources during conversions. While this is decently fast, it is another point of failure and can have rate limiting issues as they must be looked up individually per track (1000 tracks = 1000 lookups)
+Your own Spotify developer app adds:
 
-The official API search/playlist responses come with the ISRCs directly and also support private playlists if you setup the redirect URI. However, these are the downsides:
-- Requires you to hold a Spotify premium subscription.
-- You can only load playlists that you own or are a collaborator of. 
+- More reliable search and matching, because the official API returns each track's ISRC directly. Without it, FluentDL looks ISRCs up one track at a time, which is slower and can be rate limited.
+- Private playlists and playlist upload, after you sign in with your Spotify account.
 
-If you want to load private playlists, remember to turn on the private playlist setting in the setting page under Spotify. This will attempt to use the official API to load playlists first before falling back to the web player workaround. Thus, if you already have Spotify premium, it doesn't hurt to use the official API.
+> [!IMPORTANT]
+> Since February 2026, Spotify only lets developer apps work for accounts with **Spotify Premium**. With the official API, you can only load playlists that you own or collaborate on.
 
-<img width="331" height="156" alt="image" src="https://github.com/user-attachments/assets/3ca5b7c2-b7d3-4c79-8943-e9ade619c666" />
+## 1. Create an app
+
+1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) and press **Create app**.
+2. Enter any name and description.
+3. For **Redirect URI**, enter the address shown in Settings > Authentication > **Spotify**: `http://127.0.0.1:5543/callback`.
+4. Under **Which API/SDKs are you planning to use**, select **Web API**.
+
+<img width="1002" height="204" alt="Redirect URI" src="https://github.com/user-attachments/assets/4e0e9f62-499b-4932-8891-9b137c1c86d4" />
+
+<img width="722" height="208" alt="Web API option" src="https://github.com/user-attachments/assets/e1223ef8-1911-4acf-a009-d85dcf3a5a06" />
+
+## 2. Copy the client ID and secret
+
+1. In the [dashboard](https://developer.spotify.com/dashboard), open your app and press **Settings**.
+2. Copy the **Client ID**. Press **View client secret** and copy the **Client Secret**.
+3. Paste both into Settings > Authentication > **Spotify** and press **Save**.
+
+![App settings button](https://github.com/user-attachments/assets/033a7805-5a95-4e4a-8f0d-e2f9e78c193f)
+
+![Client ID and secret](https://github.com/user-attachments/assets/e0aa3c32-ee91-499c-9ef4-b15c3b5227c6)
+
+For more detail, see Spotify's [getting started guide](https://developer.spotify.com/documentation/web-api/tutorials/getting-started).
+
+## 3. Sign in for private playlists and uploads
+
+Press **Sign in** under **Sign in (optional)** and approve FluentDL in your browser. FluentDL remembers the sign-in. If your app is in Development Mode, first add your Spotify account under **Settings > Users Management** in your app on the developer dashboard.
+
+Once you're signed in, FluentDL can load your private playlists and upload playlists.
+
+## Web player or official API
+
+| | Web player (no setup) | Official API (your app) |
+| --- | --- | --- |
+| Needs | Nothing | Spotify Premium and a developer app |
+| ISRCs | Looked up one track at a time | Included in every result |
+| Playlists | Public playlists | Public playlists, plus private ones you own or collaborate on |
+| Reliability | Can break when the web player changes | Stable |
+
+If you have Premium, the official API has no downside.
+
+# TIDAL
+
+Search, links, previews and conversions work without any setup.
+
+Sign in for downloads, private playlists and playlist upload:
+
+1. Open Settings > Authentication > **TIDAL** and press **Sign in**.
+2. Sign in to your TIDAL account in the window that opens.
+3. If TIDAL blocks that window, press **Open in my browser instead**. After you sign in, the browser lands on a **Page not found** page. That's expected. Copy that page's full address, paste it into FluentDL and press **Finish sign-in**.
+
+FluentDL remembers the sign-in. Press the button again to sign out.
+
+| Account | Download quality |
+| --- | --- |
+| Free | Can't download |
+| Subscription or trial | Up to 24-bit/192 kHz FLAC |
+
+Choose the quality under Settings > Downloads > **Download Quality** > **TIDAL**: AAC 96 kbps, AAC 320 kbps, FLAC 16-bit/44.1 kHz, or the highest FLAC available.
+
+## Optional settings
+
+| Setting | When to use it |
+| --- | --- |
+| **Override download client ID** | Leave it empty. Only use it if the default sign-in stops working. |
+| **Search API** client ID and secret | Only if searches get rate limited. These are separate from your account sign-in and need no redirect URI. |
+| **Country** | A two-letter code such as `US` or `GB`. Leave it empty to use your Windows region. |

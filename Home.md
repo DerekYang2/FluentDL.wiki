@@ -1,9 +1,18 @@
-Welcome to the FluentDL wiki!
+Welcome to the FluentDL wiki.
 
-* [Authentication](https://github.com/DerekYang2/FluentDL/wiki/Authentication) - Guide on tokens and logging into various sources
-* [Development](https://github.com/DerekYang2/FluentDL/wiki/Development) - Guide on configuring the project on Visual Studio (In Progress)
-* [Installation](https://github.com/DerekYang2/FluentDL/wiki/Installation) - Guide on installing FluentDL
-* [Logging and diagnostics](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) - Finding logs, troubleshooting, and Release symbols
-* [Packaging](https://github.com/DerekYang2/FluentDL/wiki/Packaging) - Building Store and sideload release packages
-* [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) - Writing ReplayGain tags so tracks play at the same loudness
-* [Usage Guide](https://github.com/DerekYang2/FluentDL/wiki/Usage-Guide) - Guide on using the application
+### Using FluentDL
+
+| Page | What it covers |
+| --- | --- |
+| [Installation](https://github.com/DerekYang2/FluentDL/wiki/Installation) | Installing and updating from the Microsoft Store or GitHub |
+| [Usage Guide](https://github.com/DerekYang2/FluentDL/wiki/Usage-Guide) | Search, Local, Queue and Settings |
+| [Authentication](https://github.com/DerekYang2/FluentDL/wiki/Authentication) | Signing in to Deezer, Qobuz, Spotify and TIDAL |
+| [ReplayGain](https://github.com/DerekYang2/FluentDL/wiki/ReplayGain) | Writing ReplayGain tags so tracks play at the same loudness |
+| [Logging and diagnostics](https://github.com/DerekYang2/FluentDL/wiki/Logging-and-diagnostics) | Finding logs to attach to bug reports |
+
+### Developing FluentDL
+
+| Page | What it covers |
+| --- | --- |
+| [Development](https://github.com/DerekYang2/FluentDL/wiki/Development) | Building and running FluentDL in Visual Studio |
+| [Packaging](https://github.com/DerekYang2/FluentDL/wiki/Packaging) | Building Store and sideload packages, and releasing them |

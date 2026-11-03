@@ -15,15 +15,18 @@ The [Release workflow](https://github.com/DerekYang2/FluentDL/actions/workflows/
 2. Tag that commit with the version and push the tag. You can also start the workflow from the Actions tab with **Run workflow**.
 
    ```powershell
-   git tag 3.9.0.0
-   git push origin 3.9.0.0
+   git tag 4.0.0.0
+   git push origin 4.0.0.0
    ```
 
 3. The workflow stops if the version doesn't match both manifests. Otherwise it builds the packages, installs and starts each sideload package on an x64 and an Arm64 runner, and creates a draft release with the two ZIPs.
 4. For versions ending in `.0`, download `FluentDL_<version>_x64.msix` and `FluentDL_<version>_arm64.msix` from **Artifacts** at the bottom of the run's page, and upload them in Partner Center.
 5. Edit the draft's notes under **Releases** and publish it. Nothing is public until then.
 
-If a run fails, fix the problem on `master`, then move the tag to the fixed commit with `git push origin :refs/tags/3.9.0.0`, `git tag -f 3.9.0.0` and `git push origin 3.9.0.0`.
+> [!NOTE]
+> If you started the workflow with **Run workflow**, publishing the draft creates the tag, and the tag starts the workflow again. That run builds and tests the packages, then fails at **Draft release** with "Release 4.0.0.0 is already published, so its files weren't replaced." This is expected. It doesn't change the published release.
+
+If a run fails, fix the problem on `master`, then move the tag to the fixed commit with `git push origin :refs/tags/4.0.0.0`, `git tag -f 4.0.0.0` and `git push origin 4.0.0.0`.
 
 Every pull request and push to `master` also builds test ZIPs, which stay under **Artifacts** on the CI run's page for 14 days. The rest of this page covers building packages on your PC.
 
@@ -49,11 +52,11 @@ The first run takes about 20 seconds to compile the script, and later runs reuse
 Building all four packages produces:
 
 ```text
-artifacts\3.8.0.0\
-    Store\x64\FluentDL_3.8.0.0_x64.msix
-    Store\arm64\FluentDL_3.8.0.0_arm64.msix
-    Sideload\FluentDL_3.8.0.0_x64.zip
-    Sideload\FluentDL_3.8.0.0_arm64.zip
+artifacts\4.0.0.0\
+    Store\x64\FluentDL_4.0.0.0_x64.msix
+    Store\arm64\FluentDL_4.0.0.0_arm64.msix
+    Sideload\FluentDL_4.0.0.0_x64.zip
+    Sideload\FluentDL_4.0.0.0_arm64.zip
     logs\
 ```
 
@@ -62,8 +65,8 @@ Store versions must end in `.0`, because the Store reserves the last number. Eac
 To skip the prompts, pass options. From the `FluentDL` project folder:
 
 ```powershell
-.\PackageSelect\build_packages.cmd --version 3.8.0.0
-.\PackageSelect\build_packages.cmd --version 3.8.0.0 --channel Sideload --architecture x64
+.\PackageSelect\build_packages.cmd --version 4.0.0.0
+.\PackageSelect\build_packages.cmd --version 4.0.0.0 --channel Sideload --architecture x64
 ```
 
 With options, the launcher doesn't pause at the end. It won't replace files from an earlier run unless you add `--overwrite`, and it leaves other files in the output folder alone. Run `build_packages.cmd --help` for every option.
