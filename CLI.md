@@ -8,6 +8,24 @@
 
 # 1. Installing
 
+### macOS and Linux via Homebrew
+
+Install:
+
+```bash
+brew install derekyang2/tap/fluentdl-cli
+```
+
+Update:
+
+```bash
+brew upgrade fluentdl-cli
+```
+
+Homebrew adds `fluentdl-cli` to `PATH` and avoids browser Gatekeeper quarantine on macOS.
+
+### Manual archives (Windows, Linux, macOS)
+
 Download the self-contained archive for your platform from [Releases](https://github.com/DerekYang2/FluentDL/releases) (look for `cli-v*` releases):
 
 | Platform | Archive |
@@ -16,7 +34,7 @@ Download the self-contained archive for your platform from [Releases](https://gi
 | Linux x64 / ARM64 | `fluentdl-cli-<version>-linux-x64.tar.gz` / `linux-arm64.tar.gz` |
 | macOS Apple silicon / Intel | `fluentdl-cli-<version>-osx-arm64.tar.gz` / `osx-x64.tar.gz` |
 
-No .NET runtime installation is required. Release archives bundle our minimal audio-only [FFmpeg](https://github.com/DerekYang2/ffmpeg-audio) build (Windows in `0.1.0`; all six platforms starting after `0.1.0`). Install `yt-dlp` on `PATH` if you want YouTube streams.
+No .NET runtime installation is required. Release archives bundle our minimal audio-only [FFmpeg](https://github.com/DerekYang2/ffmpeg-audio) build for all six platforms (starting in `0.1.1`; Windows only in `0.1.0`). Install `yt-dlp` on `PATH` if you want YouTube streams.
 
 ### Windows via Winget (from the release manifest)
 
@@ -26,17 +44,17 @@ Until the official `microsoft/winget-pkgs` submission is merged, enable local ma
 winget settings --enable LocalManifestFiles
 ```
 
-Then install `0.1.0` from a normal PowerShell window:
+Then install `0.1.1` from a normal PowerShell window:
 
 ```powershell
-$d = "$env:TEMP\fluentdl-cli-winget"; Invoke-WebRequest "https://github.com/DerekYang2/FluentDL/releases/download/cli-v0.1.0/fluentdl-cli-0.1.0-winget-manifest.zip" -OutFile "$d.zip"; Expand-Archive "$d.zip" $d -Force; winget install --manifest $d; Remove-Item -Recurse -Force $d, "$d.zip"
+$d = "$env:TEMP\fluentdl-cli-winget"; Invoke-WebRequest "https://github.com/DerekYang2/FluentDL/releases/download/cli-v0.1.1/fluentdl-cli-0.1.1-winget-manifest.zip" -OutFile "$d.zip"; Expand-Archive "$d.zip" $d -Force; winget install --manifest $d; Remove-Item -Recurse -Force $d, "$d.zip"
 ```
 
 Winget adds `fluentdl-cli` directly to `PATH`.
 
-### macOS note
+### macOS manual archive note
 
-macOS builds are not notarized. If Gatekeeper blocks `fluentdl-cli` after a browser download, clear the quarantine attribute on the extracted folder:
+macOS builds are not notarized. If Gatekeeper blocks `fluentdl-cli` after a browser download (not needed when installing via Homebrew), clear the quarantine attribute on the extracted folder:
 
 ```bash
 xattr -dr com.apple.quarantine ./fluentdl-cli-<version>-osx-arm64
@@ -73,36 +91,93 @@ You can also override any setting for one run without writing to disk via `FLUEN
 
 # 3. Common commands
 
+All examples below use Fleetwood Mac's *Dreams* (`USWB11301111`), *Rumours*, and Spotify's official *This Is Fleetwood Mac* playlist.
+
+### Search and cross-source matching
+
 ```bash
-# Search and match tracks
-fluentdl-cli search "Rush Over Me" --sources qobuz,tidal,deezer,youtube
-fluentdl-cli match --title "Rush Over Me" --artist "Seven Lions" --isrc TCACS1613932
+# Free-text search across multiple catalogs
+fluentdl-cli search "Dreams Fleetwood Mac" --sources qobuz,tidal,deezer,youtube --limit 5
 
+# Structured search by title and artist (and optional --album)
+fluentdl-cli search --title "Dreams" --artist "Fleetwood Mac" --sources qobuz,tidal,deezer
+
+# Match one track across every requested source (returns IDs, URLs, matchKind, and durationDeltaMs)
+fluentdl-cli match --title "Dreams" --artist "Fleetwood Mac" --isrc USWB11301111 --sources qobuz,tidal,deezer,youtube
+
+# Require exact ISRC matches only (no metadata fallback)
+fluentdl-cli match --title "Dreams" --artist "Fleetwood Mac" --isrc USWB11301111 --strict-isrc
+```
+
+### Downloading tracks, albums, and playlists
+
+```bash
 # Download by track, album, or playlist URL
-fluentdl-cli download "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT" --out ~/Music
-fluentdl-cli download "https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy" --out ~/Music
-fluentdl-cli download "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" --out ~/Music
+fluentdl-cli download "https://open.spotify.com/track/0ofHAoxe9vBkTCp2UQIavz" --out ~/Music
+fluentdl-cli download "https://open.spotify.com/album/1bt6q2SruMsBtcerNVtpZB" --out ~/Music
+fluentdl-cli download "https://open.spotify.com/playlist/37i9dQZF1DZ06evO00KN2M" --out ~/Music
 
-# Preview matches without writing files
-fluentdl-cli download "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT" --dry-run
+# Preview what would match without writing any audio files
+fluentdl-cli download "https://open.spotify.com/album/1bt6q2SruMsBtcerNVtpZB" --dry-run
 
-# Download by title and artist, or by ISRC
-fluentdl-cli download --title "Rush Over Me" --artist "Seven Lions" --out ~/Music
-fluentdl-cli download --isrc TCACS1613932 --out ~/Music
+# Download by title and artist, or directly by ISRC
+fluentdl-cli download --title "Dreams" --artist "Fleetwood Mac" --out ~/Music
+fluentdl-cli download --isrc USWB11301111 --out ~/Music
 
-# List owned playlists or export tracks from a playlist URL
-fluentdl-cli playlists list
-fluentdl-cli playlists tracks --url "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+# Choose source fallback order, format, and YouTube fallback
+fluentdl-cli download "https://open.spotify.com/track/0ofHAoxe9vBkTCp2UQIavz" \
+  --sources qobuz,tidal,deezer,youtube --quality lossless --allow-lossy --out ~/Music
+
+# Download a saved JSON batch file
+fluentdl-cli download --input tracks.json --out ~/Music
 ```
 
 Useful `download` flags:
-- `--sources qobuz,tidal,deezer` (default order; add `youtube` for fallback)
-- `--quality lossless|mp3` (default `lossless`; pass `--allow-lossy` to permit lossy fallback)
-- `--strict-isrc` (require exact ISRC matches)
-- `--input tracks.json` (read a saved JSON batch file instead of stdin)
+- `--sources qobuz,tidal,deezer` sets fallback order (add `youtube` to fall back to YouTube audio).
+- `--quality lossless|mp3` defaults to `lossless`; pass `--allow-lossy` to permit lossy fallback when a source lacks FLAC.
+- `--strict-isrc` requires exact ISRC matches on supporting sources.
+- `--dry-run` resolves matches and emits JSONL results without downloading files.
+- `--tag-from-input` overrides embedded tags and filenames with metadata from the input URL or JSON.
+- `--input tracks.json` reads a saved JSON batch file instead of stdin.
+
+### Playlists and diagnostics
+
+```bash
+# List playlists owned by your signed-in accounts
+fluentdl-cli playlists list --sources spotify,tidal,qobuz,deezer
+
+# Export every track in a public or signed-in playlist as JSON
+fluentdl-cli playlists tracks --url "https://open.spotify.com/playlist/37i9dQZF1DZ06evO00KN2M"
+
+# Stream large playlists in chunks as JSONL
+fluentdl-cli playlists tracks --url "https://open.spotify.com/playlist/37i9dQZF1DZ06evO00KN2M" --jsonl
+
+# Inspect configured sources (booleans only) and update yt-dlp
+fluentdl-cli check-settings
+fluentdl-cli config show
+fluentdl-cli update-ytdlp
+```
 
 # 4. Scripting and AI agents
 
-`download`, `stream`, `match`, and `playlists tracks` accept JSON on stdin and emit compact JSON or JSON Lines (JSONL) on stdout for scripts, automation, and AI agents.
+`download`, `stream`, `match`, and `playlists tracks` accept JSON on stdin and emit compact JSON or JSON Lines (JSONL) on stdout for shell scripts, host apps, and AI coding agents.
 
-An agent skill file is included in the repository at [`FluentDL.Cli/SKILL.md`](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL.Cli/SKILL.md) so AI coding agents can use `fluentdl-cli` directly.
+### How to hook up an AI agent
+
+1. Install `fluentdl-cli` on `PATH` and sign in once yourself (`fluentdl-cli auth login tidal|spotify` or `fluentdl-cli config set <key> --stdin`). Never paste tokens or passwords into an agent prompt.
+2. Copy [`FluentDL.Cli/SKILL.md`](https://github.com/DerekYang2/FluentDL/blob/master/FluentDL.Cli/SKILL.md) into your agent's skills directory (for example `~/.config/opencode/skills/fluentdl-cli/SKILL.md` or `~/.claude/skills/fluentdl-cli/SKILL.md`), or point your agent at it in your instructions.
+3. Ask the agent to verify setup with `fluentdl-cli check-settings` before running searches, matches, or downloads.
+
+### Pros of using an agent with `fluentdl-cli`
+
+- **Multi-step workflows from plain instructions:** An agent can read a playlist, compare matches across Qobuz, TIDAL, and Deezer, inspect `durationDeltaMs` and `matchKind`, and download only the tracks that meet your criteria.
+- **Better handling of tricky misses:** When a track misses by ISRC (for example due to cross-script artist names or remaster subtitles), an agent can inspect `search` results, pick the right release, and retry with a specific catalog URL or ID.
+- **Secret-safe inspection:** `check-settings`, `auth status`, and `config show` print booleans only, so the agent can diagnose missing logins without ever reading your ARLs, tokens, or API keys.
+- **Composable batch automation:** Because stdout is machine-readable JSON and JSONL, agents can combine `fluentdl-cli` with local library tools, CSVs, or playlist diffs without brittle text scraping.
+
+### Cons and tradeoffs
+
+- **Less readable for direct human terminal use:** Output is strict JSON and JSONL, so running commands by hand often benefits from piping through `jq` (or using the FluentDL desktop UI for visual browsing).
+- **Risk of unwanted downloads if left unchecked:** Without guardrails, an agent can fill disk space or pull a wrong version on loose matches. Instruct the agent to run `--dry-run` first or pass `--strict-isrc` for unattended runs.
+- **Service rate limits:** Automated loops over large playlists can hit Qobuz, TIDAL, Deezer, or Spotify rate limits faster than interactive browsing.
+- **Extra latency and model cost:** Routing simple one-off downloads through an LLM agent takes more time and tokens than running `fluentdl-cli download <url>` directly.
