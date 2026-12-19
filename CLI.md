@@ -3,6 +3,7 @@
 **Contents**
 - [1. Installing](#1-installing)
 - [2. Sign-in and settings](#2-sign-in-and-settings)
+  - [LLM fallback matching](#llm-fallback-matching)
 - [3. Common commands](#3-common-commands)
 - [4. Scripting and AI agents](#4-scripting-and-ai-agents)
 
@@ -87,7 +88,44 @@ CLI settings live in:
 - **macOS:** `~/Library/Application Support/fluentdl-cli/settings.json` (mode `0600`)
 - **Linux:** `$XDG_CONFIG_HOME/fluentdl-cli/settings.json` or `~/.config/fluentdl-cli/settings.json` (mode `0600`)
 
-You can also override any setting for one run without writing to disk via `FLUENTDL_*` environment variables (`fluentdl-cli --help` lists all 12 variables).
+You can also override any setting for one run without writing to disk via `FLUENTDL_*` environment variables (`fluentdl-cli --help` lists the supported variables).
+
+### LLM fallback matching
+
+LLM fallback matching is optional and off by default. When enabled, `fluentdl-cli` calls an OpenAI-compatible chat completions endpoint only after ISRC and standard metadata matching find no result. It works with `match` and `download` across Qobuz, TIDAL, Deezer, Spotify, and YouTube, and never runs with `--strict-isrc`.
+
+```bash
+# Pick a provider preset or pass a full OpenAI-compatible base URL
+fluentdl-cli config set llm-match-endpoint groq
+
+# Save the API key without putting it in shell history
+fluentdl-cli config set llm-match-api-key --stdin
+
+# List the endpoint's available chat model IDs (JSON output)
+fluentdl-cli config models
+
+# Set one model, or an ordered comma-separated list tried top to bottom
+fluentdl-cli config set llm-match-model "<primary-model-id>,<fallback-model-id>"
+
+# Enable it and verify readiness
+fluentdl-cli config set llm-match-enabled true
+fluentdl-cli check-settings --json
+```
+
+Endpoint presets are `groq`, `gemini`, `openrouter`, `xai`, `openai`, and `ollama`. You can also pass a full base URL. Remote endpoints require HTTPS and an API key; plain HTTP is allowed only for localhost, so Ollama and LM Studio work without a key. `config set` accepts presets or base URLs; FluentDL adds `/chat/completions` when it calls the endpoint, and `config models` queries the matching `/models` path and filters out non-chat models.
+
+Optional backup provider:
+
+```bash
+fluentdl-cli config set llm-match-fallback-endpoint gemini
+fluentdl-cli config set llm-match-fallback-api-key --stdin
+fluentdl-cli config models --fallback
+fluentdl-cli config set llm-match-fallback-model "<backup-model-id>"
+```
+
+Models are tried in the order given, and the backup provider takes over when the primary provider fails or hits a rate limit. `check-settings --json` reports `"llmMatching": true` when LLM fallback matching is enabled and at least one provider has a valid endpoint, model, and key (a key is not required for localhost). On Windows, `fluentdl-cli` reads FluentDL Desktop's saved settings, including LLM fallback settings, read-only and overlays CLI settings on top in memory.
+
+Every LLM setting also has an environment variable override for a single run: `FLUENTDL_LLM_MATCH_ENABLED`, `FLUENTDL_LLM_MATCH_ENDPOINT`, `FLUENTDL_LLM_MATCH_MODEL`, `FLUENTDL_LLM_MATCH_API_KEY`, `FLUENTDL_LLM_MATCH_FALLBACK_ENDPOINT`, `FLUENTDL_LLM_MATCH_FALLBACK_MODEL`, and `FLUENTDL_LLM_MATCH_FALLBACK_API_KEY`.
 
 # 3. Common commands
 
