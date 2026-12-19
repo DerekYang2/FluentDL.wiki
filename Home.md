@@ -1,8 +1,11 @@
-Welcome to the FluentDL wiki.
+# Welcome to the FluentDL Wiki
 
-### New Documentation Site
-The wiki has moved over to https://derekyang2.github.io/FluentDL/
-Treat the below as an archive.
+> [!IMPORTANT]
+> **Documentation has moved!**
+>
+> The latest documentation is now available at https://derekyang2.github.io/FluentDL/.
+>
+> This wiki is archived and no longer maintained.
 
 
 ### Using FluentDL
