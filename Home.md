@@ -1,5 +1,10 @@
 Welcome to the FluentDL wiki.
 
+### New Documentation Site
+The wiki has moved over to https://derekyang2.github.io/FluentDL/
+Treat the below as an archive.
+
+
 ### Using FluentDL
 
 | Page | What it covers |
